@@ -105,6 +105,12 @@ window.HAWKS_DATA = {
       {date:"2026-10-06", time:"13:30", venue:"Illawarra Sports Stadium in Berkeley",
        rego:"https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-1995414633885",
        details:"Two hours of basketball and teamwork with our crew, for girls aged 5 to 12."},
+      {date:"2027-01-08", time:"09:30", venue:"Shellharbour City Stadium",
+       rego:"https://www.eventbrite.co.uk/e/2005491289433",
+       details:"9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50."},
+      {date:"2027-01-28", time:"09:30", venue:"The Snakepit Stadium",
+       rego:"https://www.eventbrite.co.uk/e/2005491327547",
+       details:"9:30am to 12:30pm, for girls aged 5 to 12. Cost: $75."},
     ]
   },
 

@@ -34,7 +34,11 @@ test("upcoming camp: date line, details, Register now and mailing list", async (
   expect(log.errors).toEqual([]);
 });
 
+// Tests that depend on the October camp being the only one use their own list, so adding real camps to data.js doesn't break them.
+const ONLY_OCT = (d) => { d.girlsInTheGame.camps = d.girlsInTheGame.camps.slice(0, 1); };
+
 test("camp stays up until 6 hours after it starts, then shows the check back line", async ({ page }) => {
+  await useData(page, ONLY_OCT);
   await freeze(page);
   await open(page, "/test/?hk_now=2026-10-06T19:29:58");
   const gg = page.locator(GG).first();
@@ -50,6 +54,7 @@ test("camp stays up until 6 hours after it starts, then shows the check back lin
 
 test("rolls to the next camp in the list, including after the basketball season", async ({ page }) => {
   await useData(page, (d) => {
+    ONLY_OCT(d);
     d.girlsInTheGame.camps.push({ date: "2027-04-13", time: "10:00", venue: "Test Stadium", rego: "https://www.eventbrite.com.au/e/test-camp-2", details: "" });
   });
   await freeze(page);
@@ -63,6 +68,23 @@ test("rolls to the next camp in the list, including after the basketball season"
   await ready(page);
   await expect(gg.locator(".hkscta__body")).toHaveText("Tuesday 13th April, 10:00am at Test Stadium.");
   await page.clock.fastForward(3000);
+  await expect(gg.locator(".hkscta__body")).toHaveText(CHECK);
+});
+
+test("January 2027 clinics show in turn, each with its own venue, details and registration link", async ({ page }) => {
+  await open(page, "/test/?hk_now=2026-11-29T12:00");
+  const gg = page.locator(GG).first();
+  await expect(gg.locator(".hkscta__body")).toHaveText("Friday 8th January, 9:30am at Shellharbour City Stadium. 9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50.");
+  await expect(gg.locator("a").first()).toHaveAttribute("href", "https://www.eventbrite.co.uk/e/2005491289433");
+  await page.goto("/test/?hk_now=2027-01-08T15:29");
+  await ready(page);
+  await expect(gg.locator(".hkscta__body")).toHaveText("Friday 8th January, 9:30am at Shellharbour City Stadium. 9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50.");
+  await page.goto("/test/?hk_now=2027-01-08T15:31");
+  await ready(page);
+  await expect(gg.locator(".hkscta__body")).toHaveText("Thursday 28th January, 9:30am at The Snakepit Stadium. 9:30am to 12:30pm, for girls aged 5 to 12. Cost: $75.");
+  await expect(gg.locator("a").first()).toHaveAttribute("href", "https://www.eventbrite.co.uk/e/2005491327547");
+  await page.goto("/test/?hk_now=2027-01-28T15:31");
+  await ready(page);
   await expect(gg.locator(".hkscta__body")).toHaveText(CHECK);
 });
 
