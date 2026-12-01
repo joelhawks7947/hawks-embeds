@@ -168,7 +168,7 @@ window.HAWKS_DATA = {
     "tickets-1979": {
       overline:"$19.79 tickets", heading:"One price. Every fan. $19.79. 🔴⚫", note:"Limited release each home game. Once a game's allocation sells out, it's gone.",
       body:"Adult, child or concession, every ticket is $19.79. Sit in Ruby and Ruby Plus seats at WIN Entertainment Centre, and help launch the Illawarra Hawks Foundation.",
-      button:"Secure your $19.79 seats 🎟️", link:"https://www.hawks.com.au/pages/1979",
+      button:"$19.79 seat info 🎟️", link:"https://www.hawks.com.au/pages/1979",
       image:"https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6b0e8cf6997f1b9a905614cd_%241979_4x5.jpg",
       alt:"Every game, $19.79. Great seats, community price. Hawks fans flex and cheer in the crowd, with a young fan in ear defenders held up at the front", video:""
     },

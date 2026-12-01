@@ -7,7 +7,7 @@ const PAGES = {
   "flexi": { heading: "More Hawks, your way 🏀", button: "Explore Flexi Memberships 🎟️", href: "https://am.ticketmaster.com/thehawks/FLeximemberships" },
   "family": { heading: "Make game day a family day ❤️", button: "Get your family tickets now 🎟️", href: GENERAL },
   "tickets-from-30": { heading: "Grab a mate and get to a Hawks game 🔴⚫", button: "Get tickets now 🎟️", href: GENERAL },
-  "tickets-1979": { heading: "One price. Every fan. $19.79. 🔴⚫", button: "Secure your $19.79 seats 🎟️", href: "https://www.hawks.com.au/pages/1979", same: true },
+  "tickets-1979": { heading: "One price. Every fan. $19.79. 🔴⚫", button: "$19.79 seat info 🎟️", href: "https://www.hawks.com.au/pages/1979", same: true },
   "courtside": { heading: "Get closer to the action.", button: "Secure your courtside seats now 🏀", href: "https://hawks-corporate-hospitality.lovable.app/#contact" },
   "vip-function": { heading: "Your game night starts before tip-off.", button: "Secure your place in the VIP experience 🥂", href: "https://www.eventbrite.com.au/o/illawarra-hawks-56775142353" }
 };
