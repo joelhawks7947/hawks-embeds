@@ -19,8 +19,8 @@ test("every placeholder renders exactly once; no duplicate IDs; no console error
       };
     });
     expect(r.dupes, t).toEqual([]);
-    expect(r.hosts, t).toEqual(Array(31).fill("1:true"));
-    expect(r.instances, t).toBe(31);
+    expect(r.hosts, t).toEqual(Array(32).fill("1:true"));
+    expect(r.instances, t).toBe(32);
     expect(log.errors, t).toEqual([]);
   }
 });

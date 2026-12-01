@@ -165,6 +165,13 @@ window.HAWKS_DATA = {
       image:"https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6ad5798c2e57b218a807bad6_GP%20Sales%202_4x5.jpg",
       alt:"Two Hawks players high five as they run out", video:""
     },
+    "tickets-1979": {
+      overline:"$19.79 tickets", heading:"One price. Every fan. $19.79. 🔴⚫", note:"Limited release each home game. Once a game's allocation sells out, it's gone.",
+      body:"Adult, child or concession, every ticket is $19.79. Sit in Ruby and Ruby Plus seats at WIN Entertainment Centre, and help launch the Illawarra Hawks Foundation.",
+      button:"Secure your $19.79 seats 🎟️", link:"https://www.hawks.com.au/pages/1979",
+      image:"https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6b0e8cf6997f1b9a905614cd_%241979_4x5.jpg",
+      alt:"Every game, $19.79. Great seats, community price. Hawks fans flex and cheer in the crowd, with a young fan in ear defenders held up at the front", video:""
+    },
     "courtside": {
       overline:"Premium courtside seats", heading:"Get closer to the action.", note:"Choose Hollywood seats from the dropdown on the enquiry form.",
       body:"Experience Hawks basketball from premium courtside seats, where you're right on the edge of every play.",

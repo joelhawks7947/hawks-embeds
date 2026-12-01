@@ -185,6 +185,15 @@ Button goes to single game tickets (Ticketmaster).
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
+**$19.79 tickets**
+
+Button goes to the $19.79 landing page (same tab).
+
+```html
+<div data-hawks="offer" data-offer="tickets-1979"><a href="https://www.hawks.com.au/pages/1979">Secure your $19.79 seats</a></div>
+<script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
+```
+
 **Premium courtside seats**
 
 Button goes to the hospitality enquiry form. The page mentions Hollywood seats.
