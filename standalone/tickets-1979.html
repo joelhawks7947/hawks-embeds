@@ -1,0 +1,194 @@
+<!-- Illawarra Hawks | $19.79 Tickets landing page | Webflow HTML embed (max-width 870px) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+.h79{--red:#ff0013;--dark-red:#bf0000;--black:#000;--grey:#373737;--white:#fff;--cream:#f2e7d2;--navy:#162e49;--line:#e2e2e2;--subtle:#f4f4f4;--page:#f4f4f4;
+  --display:'Anton','Oswald','Impact','Arial Narrow',sans-serif;--body:'Poppins',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  container-type:inline-size;max-width:870px;margin:0 auto;font-family:var(--body);color:var(--black);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.h79 *,.h79 *::before,.h79 *::after{box-sizing:border-box}
+.h79 h2,.h79 h3,.h79 p{margin:0}
+.h79 .h79-display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+
+/* Hero image */
+.h79-hero{display:block;width:100%;height:auto;background:var(--black)}
+
+/* Ticket */
+.h79-ticket{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 220px;margin-top:40px;background:var(--black);color:var(--white)}
+.h79-ticket-main{padding:40px 44px 40px 40px;display:flex;flex-direction:column;gap:20px}
+.h79-kicker{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.h79-price{font-size:112px;color:var(--red);margin-left:-4px}
+.h79-price sup{font-size:.42em;vertical-align:.95em;margin-right:4px}
+.h79-hero-line{font-size:40px;max-width:15ch}
+.h79-stub{position:relative;background:var(--cream);color:var(--navy);padding:40px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;border-left:3px dashed var(--navy)}
+.h79-stub::before,.h79-stub::after{content:"";position:absolute;left:-17px;width:32px;height:32px;border-radius:50%;background:var(--page)}
+.h79-stub::before{top:-16px}.h79-stub::after{bottom:-16px}
+.h79-stub-title{font-size:28px;line-height:1.1}
+.h79-stub ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:700;line-height:1.5}
+.h79-stub-note{font-size:14px;line-height:1.4}
+
+/* Buttons */
+.h79-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;background:var(--red);color:var(--black);font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;border-radius:0;transition:background-color .12s cubic-bezier(.22,1,.36,1),transform .1s}
+.h79-btn:hover{background:var(--dark-red);color:var(--white)}
+.h79-btn:active{transform:scale(.98)}
+.h79-btn:focus-visible,.h79 a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.h79-ticket .h79-btn{align-self:flex-start}
+
+/* Intro */
+.h79-intro{padding:40px 0 0;display:grid;gap:16px}
+.h79-intro p{font-size:20px;line-height:1.5;max-width:62ch}
+.h79-intro .h79-tag{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.01em;line-height:1.1;color:var(--dark-red)}
+
+/* 1979 → 2026 */
+.h79-years{margin-top:56px;padding-top:48px;border-top:1px solid var(--black)}
+.h79-years h2{font-size:56px}
+.h79-years-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;position:relative}
+.h79-year{padding-top:24px;border-top:6px solid var(--black)}
+.h79-year:last-child{border-top-color:var(--red)}
+.h79-year-num{font-size:96px;display:block}
+.h79-year:last-child .h79-year-num{color:var(--red)}
+.h79-year p{margin-top:12px;max-width:34ch}
+
+/* Details */
+.h79-details{margin-top:64px}
+.h79-details h2{font-size:56px}
+.h79-list{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--black)}
+.h79-list li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.h79-list h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+
+/* Foundation */
+.h79-foundation{margin-top:64px;background:var(--cream);color:var(--navy);padding:48px 40px}
+.h79-foundation h2{font-size:48px;line-height:1}
+.h79-foundation > p{margin-top:16px;font-size:18px;max-width:60ch}
+.h79-pillars{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--black)}
+.h79-pillars li{padding:16px 16px 0 0;font-weight:700;font-size:16px}
+.h79-pillars li + li{padding-left:16px;border-left:1px solid var(--line)}
+.h79-foundation .h79-btn-ghost{margin-top:32px}
+.h79-btn-ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.h79-btn-ghost:hover{background:var(--black);color:var(--white)}
+.h79 a.h79-btn,.h79 a.h79-btn:hover,.h79 a.h79-btn:focus{text-decoration:none!important}
+.h79 .h79-pillars{border-top-color:var(--navy)}
+.h79 .h79-pillars li + li{border-left-color:rgba(22,46,73,.2)}
+.h79 .h79-foundation a.h79-btn-ghost{color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.h79 .h79-foundation a.h79-btn-ghost:hover{background:var(--navy);color:var(--white)}
+.h79-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Closing CTA */
+.h79-close{margin-top:64px;background:var(--black);color:var(--white);padding:56px 40px;display:grid;gap:24px;justify-items:start}
+.h79-close h2{font-size:72px;max-width:12ch}
+.h79-close h2 span{color:var(--red)}
+.h79-close p{font-size:18px;max-width:52ch}
+.h79-sign{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+
+/* Tablet */
+@container (max-width:760px){
+  .h79-ticket{grid-template-columns:1fr 190px}
+  .h79-price{font-size:100px}
+  .h79-hero-line{font-size:34px}
+  .h79-close h2{font-size:60px}
+  .h79-pillars{grid-template-columns:1fr 1fr}
+  .h79-pillars li:nth-child(3){padding-left:0;border-left:0}
+}
+/* Mobile */
+@container (max-width:600px){
+  .h79-ticket{grid-template-columns:1fr;margin-top:24px}
+  .h79-ticket-main{padding:28px 24px}
+  .h79-price{font-size:clamp(72px,24cqi,100px)}
+  .h79-hero-line{font-size:30px}
+  .h79-stub{border-left:0;border-top:3px dashed var(--navy);padding:28px 24px}
+  .h79-stub::before,.h79-stub::after{top:-17px;bottom:auto;left:auto}
+  .h79-stub::before{left:-16px}.h79-stub::after{right:-16px}
+  .h79-ticket .h79-btn,.h79-close .h79-btn{align-self:stretch;width:100%}
+  .h79-intro{padding-top:40px}
+  .h79-intro p{font-size:18px}
+  .h79-details h2,.h79-years h2{font-size:40px}
+  .h79-years-grid{grid-template-columns:1fr;gap:32px}
+  .h79-year-num{font-size:80px}
+
+
+  .h79-list li{grid-template-columns:1fr;gap:6px}
+  .h79-foundation{padding:36px 24px}
+  .h79-foundation h2{font-size:40px}
+  .h79-pillars{grid-template-columns:1fr}
+  .h79-pillars li,.h79-pillars li + li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .h79-close{padding:40px 24px}
+  .h79-close h2{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){.h79-btn{transition:none}.h79-btn:active{transform:none}}
+</style>
+
+<section class="h79" aria-labelledby="h79-title">
+
+  <img class="h79-hero" src="https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6aebbd9c60cf7b43d4315ed7_1979-Tickets.jpeg" alt="Illawarra Hawks $19.79 tickets, celebrating 1979, the year the club began" loading="eager">
+
+  <!-- Intro -->
+  <div class="h79-intro">
+    <p>We're celebrating the launch of the Illawarra Hawks Foundation and honouring our establishment year, 1979, as we build toward our 50th season.</p>
+  </div>
+
+  <!-- Ticket -->
+  <div class="h79-ticket">
+    <div class="h79-ticket-main">
+      <p class="h79-kicker">Illawarra Hawks Foundation launch offer</p>
+      <h2 id="h79-title" class="h79-display h79-price" aria-label="$19.79 tickets"><sup>$</sup>19.79</h2>
+      <p class="h79-display h79-hero-line">Because the Hawks belong to the Illawarra.</p>
+      <a class="h79-btn" href="https://www.hawks.com.au/tickets">Secure your $19.79 seats</a>
+    </div>
+    <div class="h79-stub">
+      <p class="h79-display h79-stub-title">Same price for everyone</p>
+      <ul>
+        <li>Adult</li>
+        <li>Child</li>
+        <li>Concession</li>
+      </ul>
+      <p class="h79-stub-note">Ruby and Ruby Plus seats. Limited release each home game.</p>
+    </div>
+  </div>
+
+  <!-- 1979 to 2026 -->
+  <div class="h79-years">
+    <h2 class="h79-display">The year it all began</h2>
+    <div class="h79-years-grid">
+      <div class="h79-year">
+        <span class="h79-display h79-year-num">1979</span>
+        <p>The Hawks are born, a community club built by and for the Illawarra.</p>
+      </div>
+      <div class="h79-year">
+        <span class="h79-display h79-year-num">2026</span>
+        <p>The Illawarra Hawks Foundation launches, investing in the next generation of our region.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details -->
+  <div class="h79-details">
+    <h2 class="h79-display">How it works</h2>
+    <ul class="h79-list">
+      <li><h3>Ruby and Ruby Plus</h3><p>Sit in some of the best-value seats at WIN Entertainment Centre, close enough to hear the squeak of the shoes.</p></li>
+      <li><h3>One price</h3><p>Adult, child or concession, every ticket is $19.79. Bring the whole family for a great night out.</p></li>
+      <li><h3>Limited release</h3><p>A set number of $19.79 seats is released for each home game. Once a game's allocation sells out, it's gone.</p></li>
+    </ul>
+  </div>
+
+  <!-- Foundation -->
+  <div class="h79-foundation">
+    <h2 class="h79-display">Introducing the Illawarra Hawks Foundation</h2>
+    <p>The Foundation is how we give back to the region that built us. Your ticket helps fund its work across four areas.</p>
+    <ul class="h79-pillars">
+      <li>Pathways</li>
+      <li>Community</li>
+      <li>Youth</li>
+      <li>Wellbeing</li>
+    </ul>
+    <a class="h79-btn h79-btn-ghost" href="https://www.illawarrahawksfoundation.org.au/" target="_blank" rel="noopener">Visit the Foundation<span class="h79-sr"> (opens in a new tab)</span></a>
+  </div>
+
+  <!-- Closing CTA -->
+  <div class="h79-close">
+    <h2 class="h79-display">Every game. Every fan. <span>$19.79.</span></h2>
+    <p>Your support today builds our next 50 years. See you at WIN Entertainment Centre.</p>
+    <a class="h79-btn" href="https://www.hawks.com.au/tickets">Secure your $19.79 seats</a>
+    <p class="h79-sign">hawks.com.au</p>
+  </div>
+
+</section>
