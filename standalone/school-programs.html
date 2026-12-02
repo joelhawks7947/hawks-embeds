@@ -77,6 +77,13 @@
 .hsp-card:hover .hsp-more{background:var(--dark-red)}
 .hsp-card:focus-within .hsp-more{outline:2px solid var(--black);outline-offset:2px}
 
+/* Holiday camp strip (hides itself after its data-hide-after time) */
+.hsp-camp{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--white);border:1px solid var(--black);border-left:6px solid var(--black);padding:20px}
+.hsp-camp[hidden]{display:none}
+.hsp-camp h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:0 0 8px}
+.hsp-camp p{margin:0;font-size:15px;line-height:1.55}
+.hsp .hsp-camp .hsp-btn,.hsp .hsp-camp .hsp-btn:link,.hsp .hsp-camp .hsp-btn:visited{color:var(--white);text-decoration:none}
+
 /* Register strip */
 .hsp-cta{margin-top:32px;background:var(--black);color:var(--white);padding:28px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .hsp-cta h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:0 0 14px}
@@ -112,6 +119,8 @@
   .hsp-body{padding:20px 24px 24px}
   .hsp-card h3{font-size:36px}
 
+  .hsp-camp{grid-template-columns:minmax(0,1fr) 240px;align-items:center;gap:32px;padding:24px}
+  .hsp-camp h2{font-size:32px}
   .hsp-cta{grid-template-columns:minmax(0,1fr) 240px;align-items:end;gap:32px;padding:36px}
   .hsp-cta h2{font-size:44px}
 }
@@ -221,6 +230,17 @@
 
     </ul>
 
+    <!-- Holiday camp strip. It hides itself at 5:00pm Sydney time on Tuesday 12th January 2027
+         (06:00 UTC, set in data-hide-after; the script at the bottom does the hiding).
+         To change the time, edit data-hide-after. To remove the strip for good, delete this block. -->
+    <div class="hsp-camp" data-hide-after="2027-01-12T06:00:00Z">
+      <div>
+        <h2>Holiday camp at The Snakepit Stadium</h2>
+        <p>The IBA x Hawks holiday camp is coming to The Snakepit Stadium in January.</p>
+      </div>
+      <a class="hsp-btn" href="https://www.hawks.com.au/news/iba-x-hawks-holiday-camp-is-coming-to-the-snakepit-stadium-in-january">View January camp</a>
+    </div>
+
     <div class="hsp-cta">
       <div>
         <h2>Get your school on court</h2>
@@ -240,6 +260,11 @@
 (function(){
   var root=document.querySelector('.hsp');
   if(!root) return;
+  /* Hide anything with a data-hide-after time (UTC) once that time has passed. */
+  root.querySelectorAll('[data-hide-after]').forEach(function(e){
+    var t=Date.parse(e.getAttribute('data-hide-after'));
+    if(!isNaN(t)&&Date.now()>=t) e.hidden=true;
+  });
   var buttons=root.querySelectorAll('.hsp-year');
   var cards=root.querySelectorAll('.hsp-card');
   var status=root.querySelector('.hsp-status');
