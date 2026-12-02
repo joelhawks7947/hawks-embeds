@@ -1226,6 +1226,14 @@
     ".hkscta .hkscta__overline{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:12px;line-height:1.3;letter-spacing:0.06em;text-transform:uppercase;color:var(--r);margin:0 0 12px;}",
     ".hkscta .hkscta__heading{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:0.95;letter-spacing:0.01em;font-size:clamp(28px,4.5cqw,40px);color:var(--w);margin:0 0 14px;padding:0;}",
     ".hkscta .hkscta__body{font-size:16px;line-height:1.55;color:#D8D8D8;margin:0 0 28px;}",
+    ".hkscta .hkscta__camps{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0 0 28px;}",
+    ".hkscta .hkscta__camp{flex:1 1 240px;max-width:300px;display:flex;flex-direction:column;align-items:stretch;border:2px solid #373737;padding:24px 20px;text-align:center;}",
+    ".hkscta .hkscta__when{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;line-height:1.05;letter-spacing:0.01em;color:var(--w);margin:0 0 10px;}",
+    ".hkscta .hkscta__where{font-size:15px;line-height:1.5;color:#D8D8D8;margin:0 0 20px;flex:1 1 auto;}",
+    ".hkscta .hkscta__camp .hkscta__button{display:block;width:100%;padding:16px 20px;}",
+    ".hkscta.hkscta--light .hkscta__camp{border-color:#D8D8D8;}",
+    ".hkscta.hkscta--light .hkscta__when{color:var(--k);}",
+    ".hkscta.hkscta--light .hkscta__where{color:#373737;}",
     ".hkscta .hkscta__buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}",
     ".hkscta .hkscta__button{display:inline-block;background:var(--r);color:var(--w);font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:18px 32px;margin:0;border:2px solid var(--r);border-radius:0;transition:background-color 120ms var(--e),border-color 120ms var(--e),color 120ms var(--e),transform 100ms var(--e);}",
     ".hkscta .hkscta__button:link,.hkscta .hkscta__button:visited{color:var(--w);text-decoration:none;}",
@@ -1263,33 +1271,54 @@
   }
 
   /* ---------------- girls-in-the-game ----------------
-     Next camp from data.js (girlsInTheGame.camps). A camp stays up until 6 hours
-     after its start; with no camp to show, a "check back" line and the mailing list. */
+     Every camp from data.js (girlsInTheGame.camps) that has not finished. A camp stays up until
+     6 hours after its start. One camp: the original one line layout. Two or more: a card for each
+     (date and time, venue, details, its own Register now button), then the mailing list button.
+     With no camp to show: a "check back" line and the mailing list. */
   M["girls-in-the-game"] = {
     cssKey: "hkscta",
     css: CTA_CSS,
     render: function (el, ctx) {
-      var c = ctaShell(el, ctx, "Girls in the Game", "Get her on the court"), shown;
-      function nextCamp(now) {
-        var list = H.data.girlsInTheGame.camps;
-        for (var i = 0; i < list.length; i++) if (list[i]._end > now) return list[i];
-        return null;
+      var c = ctaShell(el, ctx, "Girls in the Game", "Get her on the court"), shown = null;
+      var camps = document.createElement("div");
+      camps.className = "hkscta__camps";
+      camps.hidden = true;
+      c.body.parentNode.insertBefore(camps, c.buttons);
+      function upcoming(now) {
+        return H.data.girlsInTheGame.camps.filter(function (k) { return k._end > now; });
       }
       return {
         update: function (s) {
-          var camp = nextCamp(s.now);
-          if (camp === shown && shown !== undefined) return;
-          shown = camp;
-          if (camp) {
+          var list = upcoming(s.now), key = list.map(function (k) { return k.date + k.time; }).join("|");
+          if (key === shown) return;
+          shown = key;
+          camps.hidden = list.length < 2;
+          c.body.hidden = list.length > 1;
+          camps.innerHTML = "";
+          if (list.length > 1) {
+            list.forEach(function (camp) {
+              var card = document.createElement("div");
+              card.className = "hkscta__camp";
+              card.innerHTML = '<p class="hkscta__when"></p><p class="hkscta__where"></p>' +
+                ctaButton(camp.rego, "Register now");
+              card.querySelector(".hkscta__when").textContent = U.longDate(camp.date) + ", " + U.time(camp.time);
+              card.querySelector(".hkscta__where").textContent = camp.venue + "." + (camp.details ? " " + camp.details : "");
+              var a = card.querySelector("a");
+              if (a) a.setAttribute("aria-label", "Register now: Girls in the Game, " + U.longDate(camp.date) + ", " + camp.venue);
+              camps.appendChild(card);
+            });
+            c.buttons.innerHTML = ctaButton(H.data.links.newsletter, "Join the mailing list", true);
+          } else if (list.length === 1) {
+            var camp = list[0];
             c.body.textContent = U.longDate(camp.date) + ", " + U.time(camp.time) + " at " + camp.venue + "." + (camp.details ? " " + camp.details : "");
             c.buttons.innerHTML = ctaButton(camp.rego, "Register now") + ctaButton(H.data.links.newsletter, "Join the mailing list", true);
+            var reg = c.buttons.querySelector("a:not(.hkscta__button--secondary)");
+            if (reg) reg.setAttribute("aria-label", "Register now: Girls in the Game, " + U.longDate(camp.date));
           } else {
             c.body.textContent = "Check back later in the term for dates for the next camp.";
             /* On its own, the mailing list is the main action, so it becomes the solid red button. */
             c.buttons.innerHTML = ctaButton(H.data.links.newsletter, "Join the mailing list");
           }
-          var reg = c.buttons.querySelector("a:not(.hkscta__button--secondary)");
-          if (reg && camp) reg.setAttribute("aria-label", "Register now: Girls in the Game, " + U.longDate(camp.date));
         }
       };
     }

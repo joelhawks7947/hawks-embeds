@@ -404,7 +404,8 @@ Each camp is one line in the `girlsInTheGame` section:
  details:"Two hours of basketball and teamwork with our crew, for girls aged 5 to 12."},
 ```
 
-- The embed shows the next camp until **6 hours after it starts**, then moves to the next one in the list.
+- When two or more camps are still to come, the embed shows **all of them**: a card for each with its date and time, venue, details and its own **Register now** button, then the mailing list button underneath. With one camp left it shows the single line version.
+- A camp stays up until **6 hours after it starts**, then drops off the list.
 - When there are no more camps, it shows "Check back later in the term for dates for the next camp." and the mailing list button.
 - You can add several camps at once, as soon as you know the dates. Keep them in date order, and copy an existing line so the commas and brackets stay right.
 - `venue` appears after "at", so write it to read that way.

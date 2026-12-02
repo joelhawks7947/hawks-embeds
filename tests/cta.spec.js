@@ -18,7 +18,10 @@ async function links(loc) {
   return loc.locator("a").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href"), a.target, a.rel]));
 }
 
+const ONLY_OCT = (d) => { d.girlsInTheGame.camps = d.girlsInTheGame.camps.slice(0, 1); };
+
 test("upcoming camp: date line, details, Register now and mailing list", async ({ page }) => {
+  await useData(page, ONLY_OCT);
   const log = await open(page, "/test/?hk_now=2026-09-27T12:00");
   for (const i of [0, 1]) {
     const gg = page.locator(GG).nth(i);
@@ -35,7 +38,6 @@ test("upcoming camp: date line, details, Register now and mailing list", async (
 });
 
 // Tests that depend on the October camp being the only one use their own list, so adding real camps to data.js doesn't break them.
-const ONLY_OCT = (d) => { d.girlsInTheGame.camps = d.girlsInTheGame.camps.slice(0, 1); };
 
 test("camp stays up until 6 hours after it starts, then shows the check back line", async ({ page }) => {
   await useData(page, ONLY_OCT);
@@ -71,18 +73,30 @@ test("rolls to the next camp in the list, including after the basketball season"
   await expect(gg.locator(".hkscta__body")).toHaveText(CHECK);
 });
 
-test("January 2027 clinics show in turn, each with its own venue, details and registration link", async ({ page }) => {
+test("January 2027 clinics show side by side, each with its own date, time, venue and registration link", async ({ page }) => {
   await open(page, "/test/?hk_now=2026-11-29T12:00");
   const gg = page.locator(GG).first();
-  await expect(gg.locator(".hkscta__body")).toHaveText("Friday 8th January, 9:30am at Shellharbour City Stadium. 9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50.");
-  await expect(gg.locator("a").first()).toHaveAttribute("href", "https://www.eventbrite.co.uk/e/2005491289433");
+  const camps = gg.locator(".hkscta__camp");
+  await expect(camps).toHaveCount(2);
+  await expect(gg.locator(".hkscta__body")).toBeHidden();
+  await expect(camps.nth(0).locator(".hkscta__when")).toHaveText("Friday 8th January, 9:30am");
+  await expect(camps.nth(0).locator(".hkscta__where")).toHaveText("Shellharbour City Stadium. 9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50.");
+  await expect(camps.nth(0).locator("a")).toHaveText("Register now");
+  await expect(camps.nth(0).locator("a")).toHaveAttribute("href", "https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491289433");
+  await expect(camps.nth(1).locator(".hkscta__when")).toHaveText("Thursday 28th January, 9:30am");
+  await expect(camps.nth(1).locator(".hkscta__where")).toHaveText("The Snakepit Stadium. 9:30am to 12:30pm, for girls aged 5 to 12. Cost: $75.");
+  await expect(camps.nth(1).locator("a")).toHaveAttribute("href", "https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491327547");
+  await expect(gg.locator(".hkscta__buttons a")).toHaveText(["Join the mailing list"]);
+  // Both stay up until the first clinic is 6 hours old.
   await page.goto("/test/?hk_now=2027-01-08T15:29");
   await ready(page);
-  await expect(gg.locator(".hkscta__body")).toHaveText("Friday 8th January, 9:30am at Shellharbour City Stadium. 9:30am to 11:30am, for girls aged 5 to 12. Cost: $65.50.");
+  await expect(camps).toHaveCount(2);
+  // Then only the second is left, in the one line layout.
   await page.goto("/test/?hk_now=2027-01-08T15:31");
   await ready(page);
+  await expect(camps).toBeHidden();
   await expect(gg.locator(".hkscta__body")).toHaveText("Thursday 28th January, 9:30am at The Snakepit Stadium. 9:30am to 12:30pm, for girls aged 5 to 12. Cost: $75.");
-  await expect(gg.locator("a").first()).toHaveAttribute("href", "https://www.eventbrite.co.uk/e/2005491327547");
+  await expect(gg.locator("a").first()).toHaveAttribute("href", "https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491327547");
   await page.goto("/test/?hk_now=2027-01-28T15:31");
   await ready(page);
   await expect(gg.locator(".hkscta__body")).toHaveText(CHECK);
@@ -125,6 +139,7 @@ for (const [file, sel, fix] of [["girls-in-the-game.html", GG, (t) => t.replace(
     const ref = fs.readFileSync(path.join(__dirname, "../reference", file), "utf8");
     const section = ref.slice(ref.indexOf('<section class="hkscta">'), ref.indexOf("</section>"));
     const texts = [...section.matchAll(/>([^<>]+)</g)].map((m) => fix(m[1].replace(/\s+/g, " ").trim())).filter(Boolean);
+    await useData(page, ONLY_OCT);
     await open(page, "/test/?hk_now=2026-09-27T12:00");
     const got = await page.locator(sel).first().locator(".hkscta__overline, h2, .hkscta__body, a").allTextContents();
     expect(got.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(texts);
