@@ -5,9 +5,8 @@
   All CSS is scoped to .hcp, so it can sit on the same page as the school programs embed (.hsp) without clashing.
   Remove the <link> font lines if Anton + Poppins are already loaded site-wide.
 
-  Landing pages: Holiday Camps and Healthy Deadly Kids 3x3 have no page yet, so those cards have no link or button
-  (class hcp-card--static). When a page goes live: wrap the title in a link (marked LINK), uncomment the button,
-  and remove hcp-card--static from the <li>.
+  All three cards link to a live page. To show a card with no page, add hcp-card--static to its <li>,
+  remove the <a> around its title and remove its button.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,25 +64,6 @@
   background:var(--red);color:var(--white);font-family:var(--display);font-size:24px;line-height:1;letter-spacing:.02em;text-transform:uppercase;
   transition:background-color 120ms var(--ease);
 }
-/* Upcoming clinics inside a card. Register links sit above the whole-card link (z-index 1).
-   Every row is the same two columns (details, button), so the buttons line up whatever the date length. */
-.hcp-clinics-h{margin:0;font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.2;text-transform:uppercase}
-.hcp-clinics{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
-.hcp-clinics li{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px 16px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
-.hcp-clinic-when{margin:0;font-weight:700;font-size:16px;line-height:1.3}
-.hcp-clinic-where{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--grey)}
-.hcp .hcp-reg,.hcp .hcp-reg:link,.hcp .hcp-reg:visited{
-  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;margin:0;
-  border:2px solid var(--black);background:transparent;color:var(--black);text-decoration:none;
-  font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;
-  transition:background-color 120ms var(--ease),color 120ms var(--ease),transform 100ms var(--ease);
-}
-.hcp .hcp-reg:hover{background:var(--black);color:var(--white)}
-.hcp .hcp-reg:active{transform:scale(.98)}
-.hcp .hcp-reg:focus-visible{outline:2px solid var(--black);outline-offset:2px}
-@container hcp (max-width:420px){.hcp-clinics li{grid-template-columns:1fr}.hcp .hcp-reg{width:100%}}
-.hcp .hcp-more:link,.hcp .hcp-more:visited{color:var(--white);text-decoration:none}
-.hcp .hcp-more[hidden]{display:none}
 .hcp-card:hover .hcp-more{background:var(--dark-red)}
 .hcp-card:focus-within .hcp-more{outline:2px solid var(--black);outline-offset:2px}
 .hcp a:focus-visible{outline:none}
@@ -133,29 +113,12 @@
           <li><span class="k">Skill level</span><span class="v">Beginners to weekend players</span></li>
           <li><span class="k">Coached by</span><span class="v">Female coaches, incl. NBL1 women's players</span></li>
         </ul>
-        <p class="hcp-clinics-h">Upcoming clinics</p>
-        <ul class="hcp-clinics">
-          <li>
-            <div>
-              <p class="hcp-clinic-when">Friday 8th January</p>
-              <p class="hcp-clinic-where">9:30am to 11:30am, Shellharbour City Stadium. $65.50.</p>
-            </div>
-            <a class="hcp-reg" href="https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491289433" target="_blank" rel="noopener noreferrer" aria-label="Register: Girls in the Game, Friday 8th January">Register</a>
-          </li>
-          <li>
-            <div>
-              <p class="hcp-clinic-when">Thursday 28th January</p>
-              <p class="hcp-clinic-where">9:30am to 12:30pm, The Snakepit Stadium. $75.</p>
-            </div>
-            <a class="hcp-reg" href="https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491327547" target="_blank" rel="noopener noreferrer" aria-label="Register: Girls in the Game, Thursday 28th January">Register</a>
-          </li>
-        </ul>
         <span class="hcp-more" aria-hidden="true">View program</span>
       </div>
     </li>
 
     <!-- Holiday Camps -->
-    <li class="hcp-card hcp-card--static">
+    <li class="hcp-card">
       <div class="hcp-photo">
         <img src="https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6aeabe5b181bb038bd079e79_Holiday-Camp-BG_05666.jpg" alt="" loading="lazy" width="900" height="600">
       </div>
@@ -164,22 +127,19 @@
         <p class="hcp-band-big">School holidays</p>
       </div>
       <div class="hcp-body">
-        <h3><!-- LINK: when the landing page is live, wrap this title in <a href="URL">...</a> and restore the button below -->Hawks Holiday Camps</h3>
+        <h3><a href="https://www.hawks.com.au/news/iba-x-hawks-holiday-camp-is-coming-to-the-snakepit-stadium-in-january">Hawks Holiday Camps</a></h3>
         <p class="hcp-desc">Camps coached by Hawks players and local representative coaches. Campers also get behind-the-scenes access to a closed-door Hawks training session.</p>
         <ul class="hcp-facts">
-          <li><span class="k">When</span><span class="v">Each school holidays</span></li>
+          <li><span class="k">Next camp</span><span class="v">Monday 11th and Tuesday 12th January 2027</span></li>
           <li><span class="k">Coached by</span><span class="v">Hawks players and rep coaches</span></li>
           <li><span class="k">Bonus</span><span class="v">Watch a closed-door Hawks training</span></li>
         </ul>
-        <!-- January camp button. It hides itself at 5:00pm Sydney time on Tuesday 12th January 2027
-             (06:00 UTC, set in data-hide-after; the script at the bottom does the hiding).
-             To change the time, edit data-hide-after. To remove the button for good, delete this link. -->
-        <a class="hcp-more" href="https://www.hawks.com.au/news/iba-x-hawks-holiday-camp-is-coming-to-the-snakepit-stadium-in-january" data-hide-after="2027-01-12T06:00:00Z">View January camp</a>
+        <span class="hcp-more" aria-hidden="true">Secure your spot</span>
       </div>
     </li>
 
     <!-- Healthy Deadly Kids 3x3 -->
-    <li class="hcp-card hcp-card--static">
+    <li class="hcp-card">
       <div class="hcp-photo">
         <img src="https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6aeac0d12d620dc989b8db4b_Healthy%20Deadly%20kids%20banner.jpg" alt="" loading="lazy" width="900" height="600">
       </div>
@@ -189,27 +149,16 @@
       </div>
       <div class="hcp-body">
         <p class="hcp-partner">In partnership with Healthy Deadly Kids</p>
-        <h3><!-- LINK: when the landing page is live, wrap this title in <a href="URL">...</a> and restore the button below -->Healthy Deadly Kids 3x3</h3>
+        <h3><a href="https://www.hawks.com.au/news/healthy-deadly-kids-3x3-tournament-hits-snakepit-stadium-in-january-2027">Healthy Deadly Kids 3x3</a></h3>
         <p class="hcp-desc">A fast-paced 3x3 basketball tournament at the Snakepit that brings young people together for a day of basketball, connection and community.</p>
         <ul class="hcp-facts">
           <li><span class="k">Format</span><span class="v">3x3 tournament</span></li>
           <li><span class="k">Where</span><span class="v">The Snakepit, Gwynneville</span></li>
-          <li><span class="k">When</span><span class="v">Check back in early 2027 for details on the next tournament</span></li>
+          <li><span class="k">When</span><span class="v">Thursday 14th January 2027</span></li>
         </ul>
-        <!-- <span class="hcp-more" aria-hidden="true">View program</span> -->
+        <span class="hcp-more" aria-hidden="true">Register today</span>
       </div>
     </li>
 
   </ul>
 </section>
-
-<script>
-/* Hides any link with a data-hide-after time (UTC) once that time has passed. */
-(function(){
-  var now=Date.now();
-  document.querySelectorAll('.hcp [data-hide-after]').forEach(function(e){
-    var t=Date.parse(e.getAttribute('data-hide-after'));
-    if(!isNaN(t)&&now>=t) e.hidden=true;
-  });
-})();
-</script>
