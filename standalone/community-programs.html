@@ -82,6 +82,8 @@
 .hcp .hcp-reg:active{transform:scale(.98)}
 .hcp .hcp-reg:focus-visible{outline:2px solid var(--black);outline-offset:2px}
 @container hcp (max-width:420px){.hcp-clinics li{grid-template-columns:1fr}.hcp .hcp-reg{width:100%}}
+.hcp .hcp-more:link,.hcp .hcp-more:visited{color:var(--white);text-decoration:none}
+.hcp .hcp-more[hidden]{display:none}
 .hcp-card:hover .hcp-more{background:var(--dark-red)}
 .hcp-card:focus-within .hcp-more{outline:2px solid var(--black);outline-offset:2px}
 .hcp a:focus-visible{outline:none}
@@ -169,7 +171,10 @@
           <li><span class="k">Coached by</span><span class="v">Hawks players and rep coaches</span></li>
           <li><span class="k">Bonus</span><span class="v">Watch a closed-door Hawks training</span></li>
         </ul>
-        <!-- <span class="hcp-more" aria-hidden="true">View program</span> -->
+        <!-- January camp button. It hides itself at 5:00pm Sydney time on Tuesday 12th January 2027
+             (06:00 UTC, set in data-hide-after; the script at the bottom does the hiding).
+             To change the time, edit data-hide-after. To remove the button for good, delete this link. -->
+        <a class="hcp-more" href="https://www.hawks.com.au/news/iba-x-hawks-holiday-camp-is-coming-to-the-snakepit-stadium-in-january" data-hide-after="2027-01-12T06:00:00Z">View January camp</a>
       </div>
     </li>
 
@@ -197,3 +202,14 @@
 
   </ul>
 </section>
+
+<script>
+/* Hides any link with a data-hide-after time (UTC) once that time has passed. */
+(function(){
+  var now=Date.now();
+  document.querySelectorAll('.hcp [data-hide-after]').forEach(function(e){
+    var t=Date.parse(e.getAttribute('data-hide-after'));
+    if(!isNaN(t)&&now>=t) e.hidden=true;
+  });
+})();
+</script>
