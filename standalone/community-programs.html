@@ -65,6 +65,23 @@
   background:var(--red);color:var(--white);font-family:var(--display);font-size:24px;line-height:1;letter-spacing:.02em;text-transform:uppercase;
   transition:background-color 120ms var(--ease);
 }
+/* Upcoming clinics inside a card. Register links sit above the whole-card link (z-index 1).
+   Every row is the same two columns (details, button), so the buttons line up whatever the date length. */
+.hcp-clinics-h{margin:0;font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.2;text-transform:uppercase}
+.hcp-clinics{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
+.hcp-clinics li{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px 16px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.hcp-clinic-when{margin:0;font-weight:700;font-size:16px;line-height:1.3}
+.hcp-clinic-where{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--grey)}
+.hcp .hcp-reg,.hcp .hcp-reg:link,.hcp .hcp-reg:visited{
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;margin:0;
+  border:2px solid var(--black);background:transparent;color:var(--black);text-decoration:none;
+  font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;
+  transition:background-color 120ms var(--ease),color 120ms var(--ease),transform 100ms var(--ease);
+}
+.hcp .hcp-reg:hover{background:var(--black);color:var(--white)}
+.hcp .hcp-reg:active{transform:scale(.98)}
+.hcp .hcp-reg:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+@container hcp (max-width:420px){.hcp-clinics li{grid-template-columns:1fr}.hcp .hcp-reg{width:100%}}
 .hcp-card:hover .hcp-more{background:var(--dark-red)}
 .hcp-card:focus-within .hcp-more{outline:2px solid var(--black);outline-offset:2px}
 .hcp a:focus-visible{outline:none}
@@ -113,6 +130,23 @@
           <li><span class="k">Session</span><span class="v">Two hours</span></li>
           <li><span class="k">Skill level</span><span class="v">Beginners to weekend players</span></li>
           <li><span class="k">Coached by</span><span class="v">Female coaches, incl. NBL1 women's players</span></li>
+        </ul>
+        <p class="hcp-clinics-h">Upcoming clinics</p>
+        <ul class="hcp-clinics">
+          <li>
+            <div>
+              <p class="hcp-clinic-when">Friday 8th January</p>
+              <p class="hcp-clinic-where">9:30am to 11:30am, Shellharbour City Stadium. $65.50.</p>
+            </div>
+            <a class="hcp-reg" href="https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491289433" target="_blank" rel="noopener noreferrer" aria-label="Register: Girls in the Game, Friday 8th January">Register</a>
+          </li>
+          <li>
+            <div>
+              <p class="hcp-clinic-when">Thursday 28th January</p>
+              <p class="hcp-clinic-where">9:30am to 12:30pm, The Snakepit Stadium. $75.</p>
+            </div>
+            <a class="hcp-reg" href="https://www.eventbrite.com.au/e/illawarra-hawks-girls-in-the-game-tickets-2005491327547" target="_blank" rel="noopener noreferrer" aria-label="Register: Girls in the Game, Thursday 28th January">Register</a>
+          </li>
         </ul>
         <span class="hcp-more" aria-hidden="true">View program</span>
       </div>
