@@ -251,7 +251,7 @@ window.HAWKS_DATA = {
     games: [
       {round:1, date:"2026-09-20", tip:"15:00", opp:"New Zealand Breakers",         venue:"Spark Arena"},
       {round:2, date:"2026-09-25", tip:"19:30", opp:"Brisbane Bullets",             venue:"Brisbane Entertainment Centre"},
-      {round:2, date:"2026-09-27", tip:"18:00", opp:"Sydney Kings",                 venue:"Qudos Bank Arena"},
+      {round:2, date:"2026-09-27", tip:"18:00", opp:"Sydney Kings",                 venue:"Afterpay Arena"},
       {round:3, date:"2026-10-02", tip:"19:30", opp:"Adelaide 36ers",               venue:"WIN Entertainment Centre"},
       {round:3, date:"2026-10-04", tip:"15:00", opp:"South East Melbourne Phoenix", venue:"John Cain Arena"},
       {round:4, date:"2026-10-09", tip:"19:30", opp:"Tasmania JackJumpers",         venue:"WIN Entertainment Centre"},
@@ -269,7 +269,7 @@ window.HAWKS_DATA = {
       {round:11, date:"2026-12-04", tip:"19:30", opp:"Sydney Kings",                 venue:"WIN Entertainment Centre"},
       {round:12, date:"2026-12-10", tip:"19:30", opp:"Tasmania JackJumpers",         venue:"WIN Entertainment Centre"},
       {round:13, date:"2026-12-20", tip:"15:00", opp:"Melbourne United",             venue:"WIN Entertainment Centre"},
-      {round:14, date:"2026-12-25", tip:"19:30", opp:"Sydney Kings",                 venue:"Qudos Bank Arena"},
+      {round:14, date:"2026-12-25", tip:"19:30", opp:"Sydney Kings",                 venue:"Afterpay Arena"},
       {round:14, date:"2026-12-27", tip:"15:00", opp:"New Zealand Breakers",         venue:"WIN Entertainment Centre"},
       {round:15, date:"2026-12-31", tip:"17:30", opp:"South East Melbourne Phoenix", venue:"WIN Entertainment Centre"},
       {round:15, date:"2027-01-02", tip:"17:30", opp:"Cairns Taipans",               venue:"WIN Entertainment Centre"},
