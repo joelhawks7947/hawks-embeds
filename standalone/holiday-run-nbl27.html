@@ -3,14 +3,17 @@
   Paste everything below into a single Webflow Embed element.
   All CSS is scoped to .hhr. Remove the <link> font lines if Anton + Poppins are already loaded site-wide.
 
-  Links to check before publishing:
-  - BUNDLE: the three hrefs marked "BUNDLE LINK" below (two row buttons and the big button) are placeholders.
+  Links:
+  - BUNDLE: Ticketmaster bundle page (two row buttons and the big button). All bundle buttons, the BUNDLE tab on the
+    calendar and the "pairs with 20 Dec" note hide themselves at the 20 Dec 3:00pm tip-off.
+  - 25 DEC KINGS: the 10% off Ticketek link sits in the 25 Dec calendar tile and hides at that game's tip-off.
   - HOLLYWOOD SEATS: points at the hospitality enquiry form until the landing page link is ready.
   - Ticket and Court Walk links are copied from data.js (games list).
 
-  The small script at the bottom (Sydney time) does four things: marks finished games, outlines the next game,
-  fills the "days to next game" counter, and hides a Court Walk button 4 hours before its pre-game function starts
-  (the same rule as the hosted embeds). With JavaScript off, everything still shows; only those four touches are lost.
+  The small script at the bottom (Sydney time) marks finished games, outlines the next game, fills the "days to next
+  game" counter, and hides anything with a data-hide-at time once that time has passed (Court Walk buttons 4 hours
+  before their pre-game function, the bundle after the 20 Dec tip-off, the Kings offer at the 25 Dec tip-off).
+  With JavaScript off, everything still shows; only those touches are lost.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +52,8 @@
 .hhr-day.is-past{opacity:.55}
 .hhr-day.is-next{box-shadow:inset 0 0 0 3px var(--black)}
 .hhr-day.is-today:not(.is-next){box-shadow:inset 0 0 0 3px var(--black)}
+.hhr-cta{margin-top:5px;padding:3px 4px;display:block;background:var(--white);color:var(--black);font-weight:700;font-size:12px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.hhr-cta:hover{background:var(--black);color:var(--white)}
 .hhr-tab{position:absolute;left:50%;bottom:-10px;z-index:2;transform:translateX(-50%);padding:3px 9px;background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
 
 /* Game list */
@@ -62,6 +67,7 @@
 .hhr-gtitle{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
 .hhr-gsub{font-weight:700;font-size:13px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
 .hhr-gnote{font-weight:700;font-size:12px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+.hhr-gnote--soft{font-weight:400;font-size:13px;text-transform:none;letter-spacing:0}
 .hhr-gbtns{padding:8px 10px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .hhr-b{min-height:34px;padding:0 8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-align:center}
 .hhr-b--tix{background:var(--black);color:var(--white)}
@@ -76,6 +82,7 @@
 /* Offers */
 .hhr-offers{margin-top:24px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--black)}
 .hhr-o{min-height:72px;padding:12px 10px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:.03em;text-transform:uppercase}
+.hhr-offers.is-one{grid-template-columns:1fr}
 .hhr-o--bun{background:var(--red);color:var(--white)}
 .hhr-o--bun:hover{background:var(--dark-red)}
 .hhr-o--hol{background:var(--white);color:var(--black)}
@@ -99,6 +106,7 @@
   .hhr-day b{font-size:21px}
   .hhr-day em{font-size:10px;letter-spacing:0}
   .hhr-game{grid-template-columns:72px minmax(0,1fr)}
+  .hhr-cta{font-size:10px;padding:2px 2px;letter-spacing:0}
   .hhr-tab{left:0;transform:none;padding:2px 6px;font-size:10px}
   .hhr-day--a{padding-bottom:16px}
   .hhr-day--b{padding-top:16px}
@@ -117,12 +125,12 @@
 
   <ol class="hhr-cal" aria-label="Hawks games, 20 December to 2 January">
     <li class="hhr-dow">Sun</li><li class="hhr-dow">Mon</li><li class="hhr-dow">Tue</li><li class="hhr-dow">Wed</li><li class="hhr-dow">Thu</li><li class="hhr-dow">Fri</li><li class="hhr-dow">Sat</li>
-    <li class="hhr-day hhr-day--game hhr-day--a" data-date="2026-12-20" data-end="2026-12-20T17:30"><div><b>20</b><i>DEC</i></div><em>United</em><span class="hhr-tab">Bundle</span></li>
+    <li class="hhr-day hhr-day--game hhr-day--a" data-date="2026-12-20" data-end="2026-12-20T17:30"><div><b>20</b><i>DEC</i></div><em>United</em><span class="hhr-tab" data-hide-at="2026-12-20T15:00">Bundle</span></li>
     <li class="hhr-day" data-date="2026-12-21"><div><b>21</b><i>DEC</i></div></li>
     <li class="hhr-day" data-date="2026-12-22"><div><b>22</b><i>DEC</i></div></li>
     <li class="hhr-day" data-date="2026-12-23"><div><b>23</b><i>DEC</i></div></li>
     <li class="hhr-day" data-date="2026-12-24"><div><b>24</b><i>DEC</i></div></li>
-    <li class="hhr-day hhr-day--game hhr-day--away" data-date="2026-12-25" data-end="2026-12-25T22:00"><div><b>25</b><i>DEC</i></div><em>@ Kings</em></li>
+    <li class="hhr-day hhr-day--game hhr-day--away" data-date="2026-12-25" data-end="2026-12-25T22:00"><div><b>25</b><i>DEC</i></div><em>@ Kings</em><a class="hhr-cta" href="https://premier.ticketek.com.au/shows/show.aspx?sh=KINGSI27&ep=KINGS10ONE" target="_blank" rel="noopener" aria-label="Sydney Kings tickets, 10% off for Hawks fans, on Ticketek" data-hide-at="2026-12-25T19:30">10% off</a></li>
     <li class="hhr-day" data-date="2026-12-26"><div><b>26</b><i>DEC</i></div></li>
     <li class="hhr-day hhr-day--game hhr-day--b" data-date="2026-12-27" data-end="2026-12-27T17:30"><div><b>27</b><i>DEC</i></div><em>Breakers</em></li>
     <li class="hhr-day" data-date="2026-12-28"><div><b>28</b><i>DEC</i></div></li>
@@ -139,11 +147,12 @@
       <div class="hhr-gmain">
         <p class="hhr-gtitle">Hawks vs Melbourne United</p>
         <p class="hhr-gsub">3:00pm · WIN Entertainment Centre</p>
-        <p class="hhr-gnote">Bonus: Women's A-League ticket next door</p>
+        <p class="hhr-gnote">Bonus: free Women's A-League ticket next door</p>
+        <p class="hhr-gnote hhr-gnote--soft">Check Friday's email from the Hawks for your link to redeem it.</p>
       </div>
       <div class="hhr-gbtns">
         <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-20-12-2026/event/130064FE924D2B56" target="_blank" rel="noopener">Tickets</a>
-        <a class="hhr-b hhr-b--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Bundle</a>
+        <a class="hhr-b hhr-b--bun" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-hawks-wollongong-20-12-2026/event/13006579E6B2DB34" target="_blank" rel="noopener" data-hide-at="2026-12-20T15:00">Bundle</a>
         <a class="hhr-b hhr-b--cw" href="https://www.eventbrite.com.au/e/hawk-court-walk-sunday-20-december-tickets-2001420831584" target="_blank" rel="noopener" data-hide-at="2026-12-20T09:30">Court Walk</a>
       </div>
     </li>
@@ -152,11 +161,11 @@
       <div class="hhr-gmain">
         <p class="hhr-gtitle">Hawks vs New Zealand Breakers</p>
         <p class="hhr-gsub">3:00pm · WIN Entertainment Centre</p>
-        <p class="hhr-gnote">Bundle game · Pairs with 20 Dec</p>
+        <p class="hhr-gnote" data-hide-at="2026-12-20T15:00">Bundle game · Pairs with 20 Dec</p>
       </div>
       <div class="hhr-gbtns">
         <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-27-12-2026/event/130064FE924E2B58" target="_blank" rel="noopener">Tickets</a>
-        <a class="hhr-b hhr-b--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Bundle</a>
+        <a class="hhr-b hhr-b--bun" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-hawks-wollongong-20-12-2026/event/13006579E6B2DB34" target="_blank" rel="noopener" data-hide-at="2026-12-20T15:00">Bundle</a>
       </div>
     </li>
     <li class="hhr-game hhr-game--nye" data-date="2026-12-31" data-end="2026-12-31T20:00">
@@ -185,7 +194,7 @@
   </ul>
 
   <div class="hhr-offers">
-    <a class="hhr-o hhr-o--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Get the bundle<br>20 + 27 Dec</a>
+    <a class="hhr-o hhr-o--bun" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-hawks-wollongong-20-12-2026/event/13006579E6B2DB34" target="_blank" rel="noopener" data-hide-at="2026-12-20T15:00">Get the bundle<br>20 + 27 Dec</a>
     <a class="hhr-o hhr-o--hol" href="https://hawks-corporate-hospitality.lovable.app/#contact" target="_blank" rel="noopener">Hollywood seats<br>Courtside</a>
   </div>
 
@@ -226,6 +235,9 @@
     });
     root.querySelectorAll(".hhr-day[data-date]").forEach(function (el) {
       if (el.getAttribute("data-date") === today) el.classList.add("is-today");
+    });
+    root.querySelectorAll(".hhr-offers").forEach(function (box) {
+      if (box.querySelectorAll(".hhr-o:not([hidden])").length === 1) box.classList.add("is-one");
     });
     var next = root.querySelector(".hhr-day--game:not(.is-past)");
     var count = root.querySelector("[data-hhr-count]");
