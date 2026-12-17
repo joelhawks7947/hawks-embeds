@@ -138,7 +138,7 @@ window.HAWKS_DATA = {
                    short: opponent shown in the calendar tile; note / note2: lines under the
                    time (note2 is the lighter one); bundle:true if the game is in the bundle;
                    bundleNote: line shown only while the bundle is on sale; nye:true for yellow.
-     next:         the line above the small "next game" strip at the bottom; that game is the
+     next:         the line above the small "next game" strip (kept date-neutral, it shows for weeks) at the bottom; that game is the
                    first home game after the calendar ends, found automatically. */
   holidayRun: {
     start: "2026-12-20", days: 14,
@@ -151,7 +151,7 @@ window.HAWKS_DATA = {
       {date: "2026-12-31", short: "Phoenix", nye: true, note: "NYE · Early start, big night after"},
       {date: "2027-01-02", short: "Taipans", note: "The first game of 2027"}
     ],
-    next: "And more next week"
+    next: "Coming up"
   },
 
   /* OFFER LANDING PAGES (data-hawks="offer" data-offer="flexi" and so on)
