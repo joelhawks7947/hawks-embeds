@@ -1,0 +1,241 @@
+<!--
+  Hawks Holiday Run (20 Dec to 2 Jan, NBL27): Webflow HTML embed, 600px wide
+  Paste everything below into a single Webflow Embed element.
+  All CSS is scoped to .hhr. Remove the <link> font lines if Anton + Poppins are already loaded site-wide.
+
+  Links to check before publishing:
+  - BUNDLE: the three hrefs marked "BUNDLE LINK" below (two row buttons and the big button) are placeholders.
+  - HOLLYWOOD SEATS: points at the hospitality enquiry form until the landing page link is ready.
+  - Ticket and Court Walk links are copied from data.js (games list).
+
+  The small script at the bottom (Sydney time) does four things: marks finished games, outlines the next game,
+  fills the "days to next game" counter, and hides a Court Walk button 4 hours before its pre-game function starts
+  (the same rule as the hosted embeds). With JavaScript off, everything still shows; only those four touches are lost.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.hhr{--red:#ff0013;--dark-red:#bf0000;--black:#000;--grey:#373737;--white:#fff;--teal:#4FC3BE;--yellow:#ffcf00;
+  --display:'Anton','Oswald','Impact','Arial Narrow',sans-serif;--body:'Poppins',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  container-type:inline-size;max-width:600px;margin:0 auto;padding:24px;background:var(--teal);color:var(--black);
+  font-family:var(--body);font-size:16px;line-height:1.3;-webkit-font-smoothing:antialiased}
+.hhr,.hhr *,.hhr *::before,.hhr *::after{box-sizing:border-box}
+.hhr :where(h2,p,ol,ul){margin:0;padding:0}
+.hhr :where(ol,ul){list-style:none}
+.hhr [hidden]{display:none!important}
+.hhr a{text-decoration:none}
+.hhr a:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+
+/* Header */
+.hhr-kicker{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hhr-title{margin-top:6px;font-family:var(--display);font-weight:400;font-size:56px;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+.hhr-count{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:6px 14px;background:var(--black);color:var(--white)}
+.hhr-count b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
+.hhr-count span{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+/* Calendar */
+.hhr-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px}
+.hhr-dow{padding-bottom:2px;text-align:center;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hhr-day{position:relative;min-height:92px;padding:7px 7px 7px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.28)}
+.hhr-day b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
+.hhr-day i{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.06em}
+.hhr-day em{font-family:var(--display);font-style:normal;font-size:14px;line-height:1;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:anywhere}
+.hhr-day--game{background:var(--white)}
+.hhr-day--away{background:var(--red);color:var(--white)}
+.hhr-day--nye{background:var(--yellow)}
+.hhr-day--a{padding-bottom:14px}
+.hhr-day--b{padding-top:14px}
+.hhr-day.is-past{opacity:.55}
+.hhr-day.is-next{box-shadow:inset 0 0 0 3px var(--black)}
+.hhr-day.is-today:not(.is-next){box-shadow:inset 0 0 0 3px var(--black)}
+.hhr-tab{position:absolute;left:50%;bottom:-10px;z-index:2;transform:translateX(-50%);padding:3px 9px;background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+
+/* Game list */
+.hhr-games{display:grid;gap:8px;margin-top:20px}
+.hhr-game{display:grid;grid-template-columns:84px minmax(0,1fr) 124px;background:var(--white)}
+.hhr-gdate{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--black);color:var(--white)}
+.hhr-gdate span{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hhr-gdate b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;white-space:nowrap}
+.hhr-game--nye .hhr-gdate{background:var(--yellow);color:var(--black)}
+.hhr-gmain{padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.hhr-gtitle{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.hhr-gsub{font-weight:700;font-size:13px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
+.hhr-gnote{font-weight:700;font-size:12px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+.hhr-gbtns{padding:8px 10px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.hhr-b{min-height:34px;padding:0 8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.hhr-b--tix{background:var(--black);color:var(--white)}
+.hhr-b--tix:hover{background:var(--grey)}
+.hhr-b--bun{background:var(--dark-red);color:var(--white)}
+.hhr-b--bun:hover{background:var(--black)}
+.hhr-b--cw{background:var(--teal);color:var(--black)}
+.hhr-b--cw:hover{background:var(--black);color:var(--white)}
+.hhr-game.is-past{opacity:.6}
+.hhr-game.is-past .hhr-gbtns{display:none}
+
+/* Offers */
+.hhr-offers{margin-top:24px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--black)}
+.hhr-o{min-height:72px;padding:12px 10px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:.03em;text-transform:uppercase}
+.hhr-o--bun{background:var(--red);color:var(--white)}
+.hhr-o--bun:hover{background:var(--dark-red)}
+.hhr-o--hol{background:var(--white);color:var(--black)}
+.hhr-o--hol:hover{background:var(--yellow)}
+
+/* Next week */
+.hhr-next{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.hhr-next.is-past{display:none}
+.hhr-next-k{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hhr-next-t{margin-top:2px;font-family:var(--display);font-size:20px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.hhr-next-b{display:flex;flex-wrap:wrap;gap:8px}
+.hhr-b--out{min-height:36px;padding:0 14px;border:2px solid var(--black);color:var(--black)}
+.hhr-b--out:hover{background:var(--black);color:var(--white)}
+
+/* Narrow screens */
+@media (max-width:480px){.hhr{padding:16px}}
+@container (max-width:470px){
+  .hhr-title{font-size:42px}
+  .hhr-cal{gap:3px}
+  .hhr-day{min-height:76px;padding:4px}
+  .hhr-day b{font-size:21px}
+  .hhr-day em{font-size:10px;letter-spacing:0}
+  .hhr-game{grid-template-columns:72px minmax(0,1fr)}
+  .hhr-tab{left:0;transform:none;padding:2px 6px;font-size:10px}
+  .hhr-day--a{padding-bottom:16px}
+  .hhr-day--b{padding-top:16px}
+  .hhr-gdate b{font-size:22px}
+  .hhr-gtitle{font-size:19px}
+  .hhr-gbtns{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;padding:0 10px 10px}
+  .hhr-b{flex:1 1 96px}
+  .hhr-offers{grid-template-columns:1fr}
+}
+</style>
+
+<section class="hhr" aria-labelledby="hhr-h">
+  <p class="hhr-kicker">Illawarra Hawks · The Holiday Run</p>
+  <h2 class="hhr-title" id="hhr-h">5 games. 14 days.</h2>
+  <p class="hhr-count" data-hhr-count hidden><b data-hhr-num></b><span data-hhr-label></span></p>
+
+  <ol class="hhr-cal" aria-label="Hawks games, 20 December to 2 January">
+    <li class="hhr-dow">Sun</li><li class="hhr-dow">Mon</li><li class="hhr-dow">Tue</li><li class="hhr-dow">Wed</li><li class="hhr-dow">Thu</li><li class="hhr-dow">Fri</li><li class="hhr-dow">Sat</li>
+    <li class="hhr-day hhr-day--game hhr-day--a" data-date="2026-12-20" data-end="2026-12-20T17:30"><div><b>20</b><i>DEC</i></div><em>United</em><span class="hhr-tab">Bundle</span></li>
+    <li class="hhr-day" data-date="2026-12-21"><div><b>21</b><i>DEC</i></div></li>
+    <li class="hhr-day" data-date="2026-12-22"><div><b>22</b><i>DEC</i></div></li>
+    <li class="hhr-day" data-date="2026-12-23"><div><b>23</b><i>DEC</i></div></li>
+    <li class="hhr-day" data-date="2026-12-24"><div><b>24</b><i>DEC</i></div></li>
+    <li class="hhr-day hhr-day--game hhr-day--away" data-date="2026-12-25" data-end="2026-12-25T22:00"><div><b>25</b><i>DEC</i></div><em>@ Kings</em></li>
+    <li class="hhr-day" data-date="2026-12-26"><div><b>26</b><i>DEC</i></div></li>
+    <li class="hhr-day hhr-day--game hhr-day--b" data-date="2026-12-27" data-end="2026-12-27T17:30"><div><b>27</b><i>DEC</i></div><em>Breakers</em></li>
+    <li class="hhr-day" data-date="2026-12-28"><div><b>28</b><i>DEC</i></div></li>
+    <li class="hhr-day" data-date="2026-12-29"><div><b>29</b><i>DEC</i></div></li>
+    <li class="hhr-day" data-date="2026-12-30"><div><b>30</b><i>DEC</i></div></li>
+    <li class="hhr-day hhr-day--game hhr-day--nye" data-date="2026-12-31" data-end="2026-12-31T20:00"><div><b>31</b><i>DEC</i></div><em>Phoenix</em></li>
+    <li class="hhr-day" data-date="2027-01-01"><div><b>1</b><i>JAN</i></div></li>
+    <li class="hhr-day hhr-day--game" data-date="2027-01-02" data-end="2027-01-02T20:00"><div><b>2</b><i>JAN</i></div><em>Taipans</em></li>
+  </ol>
+
+  <ul class="hhr-games">
+    <li class="hhr-game" data-date="2026-12-20" data-end="2026-12-20T17:30">
+      <div class="hhr-gdate"><span>Sun</span><b>20 DEC</b></div>
+      <div class="hhr-gmain">
+        <p class="hhr-gtitle">Hawks vs Melbourne United</p>
+        <p class="hhr-gsub">3:00pm · WIN Entertainment Centre</p>
+        <p class="hhr-gnote">Bonus: Women's A-League ticket next door</p>
+      </div>
+      <div class="hhr-gbtns">
+        <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-20-12-2026/event/130064FE924D2B56" target="_blank" rel="noopener">Tickets</a>
+        <a class="hhr-b hhr-b--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Bundle</a>
+        <a class="hhr-b hhr-b--cw" href="https://www.eventbrite.com.au/e/hawk-court-walk-sunday-20-december-tickets-2001420831584" target="_blank" rel="noopener" data-hide-at="2026-12-20T09:30">Court Walk</a>
+      </div>
+    </li>
+    <li class="hhr-game" data-date="2026-12-27" data-end="2026-12-27T17:30">
+      <div class="hhr-gdate"><span>Sun</span><b>27 DEC</b></div>
+      <div class="hhr-gmain">
+        <p class="hhr-gtitle">Hawks vs New Zealand Breakers</p>
+        <p class="hhr-gsub">3:00pm · WIN Entertainment Centre</p>
+        <p class="hhr-gnote">Bundle game · Pairs with 20 Dec</p>
+      </div>
+      <div class="hhr-gbtns">
+        <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-27-12-2026/event/130064FE924E2B58" target="_blank" rel="noopener">Tickets</a>
+        <a class="hhr-b hhr-b--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Bundle</a>
+      </div>
+    </li>
+    <li class="hhr-game hhr-game--nye" data-date="2026-12-31" data-end="2026-12-31T20:00">
+      <div class="hhr-gdate"><span>Thu</span><b>31 DEC</b></div>
+      <div class="hhr-gmain">
+        <p class="hhr-gtitle">Hawks vs SE Melbourne Phoenix</p>
+        <p class="hhr-gsub">5:30pm · WIN Entertainment Centre</p>
+        <p class="hhr-gnote">NYE · Early start, big night after</p>
+      </div>
+      <div class="hhr-gbtns">
+        <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-31-12-2026/event/130064FE92A32BA4" target="_blank" rel="noopener">Tickets</a>
+      </div>
+    </li>
+    <li class="hhr-game" data-date="2027-01-02" data-end="2027-01-02T20:00">
+      <div class="hhr-gdate"><span>Sat</span><b>2 JAN</b></div>
+      <div class="hhr-gmain">
+        <p class="hhr-gtitle">Hawks vs Cairns Taipans</p>
+        <p class="hhr-gsub">5:30pm · WIN Entertainment Centre</p>
+        <p class="hhr-gnote">The first game of 2027</p>
+      </div>
+      <div class="hhr-gbtns">
+        <a class="hhr-b hhr-b--tix" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-02-01-2027/event/130064FE92A32BA7" target="_blank" rel="noopener">Tickets</a>
+        <a class="hhr-b hhr-b--cw" href="https://www.eventbrite.com.au/e/hawks-court-walk-saturday-2-january-tickets-2001969164663" target="_blank" rel="noopener" data-hide-at="2027-01-02T12:00">Court Walk</a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="hhr-offers">
+    <a class="hhr-o hhr-o--bun" href="https://www.hawks.com.au/" target="_blank" rel="noopener"><!-- BUNDLE LINK -->Get the bundle<br>20 + 27 Dec</a>
+    <a class="hhr-o hhr-o--hol" href="https://hawks-corporate-hospitality.lovable.app/#contact" target="_blank" rel="noopener">Hollywood seats<br>Courtside</a>
+  </div>
+
+  <div class="hhr-next" data-end="2027-01-06T22:00">
+    <div>
+      <p class="hhr-next-k">And more next week</p>
+      <p class="hhr-next-t">Wed 6 Jan vs Perth Wildcats</p>
+    </div>
+    <div class="hhr-next-b">
+      <a class="hhr-b hhr-b--out" href="https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-illawarra-wollongong-06-01-2027/event/130064FE930D2BC4" target="_blank" rel="noopener">Tickets</a>
+      <a class="hhr-b hhr-b--out" href="https://www.eventbrite.com.au/e/hawks-court-walk-wednesday-6-january-tickets-2001421994061" target="_blank" rel="noopener" data-hide-at="2027-01-06T14:00">Court Walk</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var fmt;
+  try {
+    fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  } catch (e) { return; }
+  function sydneyNow() {
+    var o = {};
+    fmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return o.year + "-" + o.month + "-" + o.day + "T" + o.hour + ":" + o.minute;
+  }
+  function dayNumber(iso) {
+    var a = iso.slice(0, 10).split("-");
+    return Date.UTC(+a[0], +a[1] - 1, +a[2]) / 86400000;
+  }
+  document.querySelectorAll(".hhr").forEach(function (root) {
+    var now = sydneyNow(), today = now.slice(0, 10);
+    root.querySelectorAll("[data-end]").forEach(function (el) {
+      if (now >= el.getAttribute("data-end")) el.classList.add("is-past");
+    });
+    root.querySelectorAll("[data-hide-at]").forEach(function (el) {
+      if (now >= el.getAttribute("data-hide-at")) el.hidden = true;
+    });
+    root.querySelectorAll(".hhr-day[data-date]").forEach(function (el) {
+      if (el.getAttribute("data-date") === today) el.classList.add("is-today");
+    });
+    var next = root.querySelector(".hhr-day--game:not(.is-past)");
+    var count = root.querySelector("[data-hhr-count]");
+    if (next && count) {
+      next.classList.add("is-next");
+      var d = dayNumber(next.getAttribute("data-date")) - dayNumber(today);
+      root.querySelector("[data-hhr-num]").textContent = d <= 0 ? "TODAY" : String(d);
+      root.querySelector("[data-hhr-label]").textContent = d <= 0 ? "Game day" : (d === 1 ? "Day to next game" : "Days to next game");
+      count.hidden = false;
+    }
+  });
+})();
+</script>
