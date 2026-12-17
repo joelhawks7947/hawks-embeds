@@ -199,7 +199,7 @@ Button goes to the $19.79 landing page (same tab).
 Button goes to the hospitality enquiry form. The page mentions Hollywood seats.
 
 ```html
-<div data-hawks="offer" data-offer="courtside"><a href="https://hawks-corporate-hospitality.lovable.app/#contact">Enquire about courtside seats</a></div>
+<div data-hawks="offer" data-offer="courtside"><a href="https://corporate.illawarra-hawks.com.au/#contact">Enquire about courtside seats</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
@@ -266,7 +266,7 @@ Change the fallback link to the page the embed sits on (or the most relevant one
 The next game with a live countdown, then the next few home games, and **no ticket links at all** (the only control is the Show all button), so a page that sells one thing isn't diluted. Light and transparent, to sit under an offer page.
 
 ```html
-<div data-hawks="game-countdown"><a href="https://hawks-corporate-hospitality.lovable.app/#contact">Enquire about premium courtside seats</a></div>
+<div data-hawks="game-countdown"><a href="https://corporate.illawarra-hawks.com.au/#contact">Enquire about premium courtside seats</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 

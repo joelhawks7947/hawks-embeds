@@ -85,7 +85,7 @@ test("every link: exact URL, target and rel; phone link has no target", async ({
     // FAQ answer on hawks.com.au: same tab.
     ["Accessible parking and drop-off", "https://www.hawks.com.au/pages/faqs#faq-ac-03", null, null],
     ["Explore Lower Crown Quarter", "https://www.instagram.com/lowercrownquarter/", ...ext()],
-    ["Explore hospitality", "https://hawks-corporate-hospitality.lovable.app/", ...ext()],
+    ["Explore hospitality", "https://corporate.illawarra-hawks.com.au/", ...ext()],
     ["Call 1300 1HAWKS", "tel:1300142957", null, null]
   ]);
 });

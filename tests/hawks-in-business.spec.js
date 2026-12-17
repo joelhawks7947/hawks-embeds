@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const { useData, watchConsole, ready } = require("./helpers");
 
 const BIZ = '[data-hawks="hawks-in-business"]';
-const BOOK = "https://hawks-corporate-hospitality.lovable.app/";
+const BOOK = "https://corporate.illawarra-hawks.com.au/";
 const CW9 = "https://www.eventbrite.com.au/e/hawk-court-walk-sunday-20-december-tickets-2001420831584";
 
 async function open(page, t) { const log = watchConsole(page); await page.goto("/test/?hk_now=" + t); await ready(page); return log; }

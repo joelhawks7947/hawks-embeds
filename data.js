@@ -62,9 +62,9 @@ window.HAWKS_DATA = {
     map:         "https://maps.app.goo.gl/s4uVZdA6nZJxCpTA8",
     transport:   "https://www.wsec.com.au/transport",
     instagram:   "https://www.instagram.com/lowercrownquarter/",
-    hospitality: "https://hawks-corporate-hospitality.lovable.app/",
+    hospitality: "https://corporate.illawarra-hawks.com.au/",
     /* The enquiry form on the hospitality site (it has a Hollywood seat dropdown) */
-    hospitalityContact: "https://hawks-corporate-hospitality.lovable.app/#contact",
+    hospitalityContact: "https://corporate.illawarra-hawks.com.au/#contact",
     phone:       "tel:1300142957",
 
     /* Where the game preview button goes when a game has no preview yet */
@@ -216,7 +216,7 @@ window.HAWKS_DATA = {
                 below). The teal "Court Walk tickets" button uses that game's
                 courtWalk link. Leave it out for every other event. */
   hawksInBusiness: {
-    tickets: "https://hawks-corporate-hospitality.lovable.app/",
+    tickets: "https://corporate.illawarra-hawks.com.au/",
     events: [
       {date:"2026-10-14", title:"Hawks in Business Lessons in Leadership Luncheon",
        details:["Panel: Terry Egger, Justin Tatum, Chuck Harmison, Paul Jurgens"],

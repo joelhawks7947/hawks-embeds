@@ -30,7 +30,7 @@ test("data.js links match the reference and CLAUDE.md canonical links", () => {
     picker: "https://picker.illawarra-hawks.com.au/",
     mvpVote: "https://mvp.illawarra-hawks.com.au/",
     mvpImage: "https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6ab73bbbf4abbf2c6fdda107_MVP%20Vote_1080x1080_.jpg",
-    hospitality: "https://hawks-corporate-hospitality.lovable.app/",
+    hospitality: "https://corporate.illawarra-hawks.com.au/",
     transport: "https://www.wsec.com.au/transport",
     map: "https://maps.app.goo.gl/s4uVZdA6nZJxCpTA8",
     instagram: "https://www.instagram.com/lowercrownquarter/",
