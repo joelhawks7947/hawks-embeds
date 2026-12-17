@@ -132,7 +132,7 @@ test.describe("in the browser", () => {
       styles: document.querySelectorAll("#hawks-embeds-css").length,
       fonts: document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]').length
     }));
-    expect(r.scripts).toBe(32);
+    expect(r.scripts).toBe(33);
     expect(r.dataScripts).toBe(1);
     // The loader fetches the core once, from the same folder, with a 10 minute cache-buster.
     expect(r.coreScripts).toEqual([expect.stringMatching(/^http:\/\/localhost:8123\/hawks-core\.js\?v=\d+$/)]);

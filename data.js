@@ -124,6 +124,36 @@ window.HAWKS_DATA = {
                    data-count="8" on its placeholder) */
   gameCountdown: {weekdayHours: 6, weekendTime: "12:00", count: 5},
 
+  /* HOLIDAY RUN (data-hawks="holiday-run": the 14-day calendar, game list and offers, 600px wide)
+     start, days:  first day of the calendar (a Sunday) and how many days it shows
+     kicker, title: the small line and the big headline
+     bundle:       url = the bundle ticket page. hideAt = Sydney time after which every bundle
+                   button, the calendar BUNDLE tab and each game's bundleNote disappear (the
+                   Hollywood seats button then fills the row). "" for url removes the bundle.
+     away:         the away game shown on the calendar only (red tile). cta/url = the small
+                   white offer chip in the tile (hides at tip-off). Delete the block for none.
+     games:        the HOME games to list, by date. Opponent, tip-off, Ticketmaster link and
+                   Court Walk and Game preview links all come from the games list below (fill in a game's
+                   preview:"" and its Game preview button appears), so you only add:
+                   short: opponent shown in the calendar tile; note / note2: lines under the
+                   time (note2 is the lighter one); bundle:true if the game is in the bundle;
+                   bundleNote: line shown only while the bundle is on sale; nye:true for yellow.
+     next:         the line above the small "next game" strip at the bottom; that game is the
+                   first home game after the calendar ends, found automatically. */
+  holidayRun: {
+    start: "2026-12-20", days: 14,
+    kicker: "Illawarra Hawks · The Holiday Run", title: "5 games. 14 days.",
+    bundle: {url: "https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-hawks-wollongong-20-12-2026/event/13006579E6B2DB34", hideAt: "2026-12-20T15:00"},
+    away: {date: "2026-12-25", tip: "19:30", short: "@ Kings", opp: "Sydney Kings", cta: "10% off", url: "https://premier.ticketek.com.au/shows/show.aspx?sh=KINGSI27&ep=KINGS10ONE"},
+    games: [
+      {date: "2026-12-20", short: "United", bundle: true, note: "Bonus: free Women's A-League ticket next door", note2: "Check Friday's email from the Hawks for your link to redeem it."},
+      {date: "2026-12-27", short: "Breakers", bundle: true, bundleNote: "Bundle game · Pairs with 20 Dec"},
+      {date: "2026-12-31", short: "Phoenix", nye: true, note: "NYE · Early start, big night after"},
+      {date: "2027-01-02", short: "Taipans", note: "The first game of 2027"}
+    ],
+    next: "And more next week"
+  },
+
   /* OFFER LANDING PAGES (data-hawks="offer" data-offer="flexi" and so on)
      One entry per page. The embed shows the image, headline, copy and button,
      and some pages add a list underneath.

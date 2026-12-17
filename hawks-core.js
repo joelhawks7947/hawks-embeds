@@ -199,6 +199,7 @@
     out.gamesPortal = gamesPortal(raw.gamesPortal);
     out.hoopsfest = hoopsfest(raw.hoopsfest);
     out.galleries = galleries(raw.galleries);
+    out.holidayRun = holidayRun(raw.holidayRun, out.games);
     /* game-countdown: when each game stops being the "next game" (see gameCountdown below). */
     out.games.forEach(function (g) {
       var p = g.date.split("-").map(Number), dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
@@ -208,6 +209,38 @@
     return out;
   }
   H.validate = validate;
+
+  /* Holiday run (data.js holidayRun). Returns null if it is missing or unusable (the placeholder then keeps its fallback link). */
+  function holidayRun(raw, games) {
+    if (!raw || typeof raw !== "object") return null;
+    function txt(v) { return typeof v === "string" ? v.trim() : ""; }
+    function at(v, name) { if (!v) return 0; if (/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(v) && realDate(v.slice(0, 10))) { var p = v.split("T"); return toUtc(p[0], p[1]); } warn("holidayRun." + name + " ignored: \"" + v + "\" is not YYYY-MM-DDTHH:MM"); return 0; }
+    if (!realDate(raw.start)) { warn("holidayRun skipped: start \"" + raw.start + "\" is not a real YYYY-MM-DD date"); return null; }
+    var n = raw.days, out = { start: raw.start, days: Number.isInteger(n) && n >= 7 && n <= 28 ? n : 14, kicker: txt(raw.kicker), title: txt(raw.title), next: txt(raw.next), bundle: null, away: null, games: [] };
+    if (n != null && out.days !== n) warn("holidayRun.days should be a whole number from 7 to 28; using 14");
+    out.end = ymd.apply(null, raw.start.split("-").map(Number).map(function (v, i) { return i === 2 ? v + out.days - 1 : v; }));
+    var b = raw.bundle;
+    if (b && b.url) { if (okUrl(b.url)) out.bundle = { url: b.url, hideAt: at(txt(b.hideAt), "bundle.hideAt") }; else warn("holidayRun.bundle ignored: url is not an https:// link"); }
+    var a = raw.away;
+    if (a && typeof a === "object") {
+      if (realDate(a.date) && TIME.test(a.tip)) out.away = { date: a.date, short: txt(a.short) || "Away", opp: txt(a.opp), cta: txt(a.cta), url: okUrl(a.url) ? a.url : "", _tip: toUtc(a.date, a.tip) };
+      else warn("holidayRun.away skipped: needs a real date and a tip time like 19:30");
+      if (out.away && a.url && !okUrl(a.url)) warn("holidayRun.away.url ignored: not an https:// link");
+    }
+    (Array.isArray(raw.games) ? raw.games : []).forEach(function (g, i) {
+      var who = "holidayRun game in position " + (i + 1), game = null;
+      if (!g || typeof g !== "object" || !realDate(g.date)) { warn(who + " skipped: it needs a real date"); return; }
+      games.forEach(function (x) { if (x.date === g.date) game = x; });
+      if (!game) { warn(who + " skipped: no home game on " + g.date + " in the games list"); return; }
+      if (g.date < out.start || g.date > out.end) { warn(who + " skipped: " + g.date + " is outside the calendar"); return; }
+      out.games.push({ game: game, short: txt(g.short) || game.opp, note: txt(g.note), note2: txt(g.note2), bundleNote: txt(g.bundleNote), bundle: g.bundle === true && !!out.bundle, nye: g.nye === true });
+    });
+    if (!out.games.length) { warn("holidayRun skipped: none of its games are in the games list"); return null; }
+    out.following = null;
+    games.forEach(function (x) { if (!out.following && x.date > out.end) out.following = x; });
+    return out;
+  }
+
 
   /* game-countdown settings (data.js gameCountdown). A weekday game stops being the next game
      weekdayHours before tip-off; a Saturday or Sunday game stops at weekendTime on the Friday before. */
@@ -3094,6 +3127,177 @@
         });
       }
       return {};
+    }
+  };
+
+
+  /* ---------------- holiday-run (.hhr) ----------------
+     The Holiday Run: a 14-day calendar, the home games with ticket, bundle and Court Walk buttons,
+     a bundle and Hollywood seats band, and a small strip for the next game after the run.
+     Everything comes from data.js: holidayRun (copy, bundle, away game) and the games list (opponent,
+     tip-off, tickets, Court Walk). Teal, 600px wide at most. Times follow Sydney:
+     finished games fade, the next game is outlined with a days-to-go counter, the bundle disappears
+     at holidayRun.bundle.hideAt, the away offer chip at that game's tip-off, and Court Walk buttons
+     4 hours before their pre-game function, like everywhere else. A Game preview button shows on any
+     game whose data.js preview link is filled in (the same field the game preview button uses). */
+  M["holiday-run"] = {
+    css: [
+      ".hhr{--red:#ff0013;--dark-red:#bf0000;--black:#000;--grey:#373737;--white:#fff;--teal:#4FC3BE;--yellow:#ffcf00;--display:'Anton','Oswald','Impact','Arial Narrow',sans-serif;--body:'Poppins',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;container-type:inline-size;max-width:600px;margin:0 auto;padding:24px;background:var(--teal);color:var(--black);font-family:var(--body);font-size:16px;line-height:1.3;-webkit-font-smoothing:antialiased}",
+      ".hhr,.hhr *,.hhr *::before,.hhr *::after{box-sizing:border-box}",
+      ".hhr :where(h2,p,ol,ul){margin:0;padding:0}",
+      ".hhr :where(ol,ul){list-style:none}",
+      ".hhr [hidden]{display:none!important}",
+      ".hhr a{text-decoration:none}",
+      ".hhr a:focus-visible{outline:3px solid var(--black);outline-offset:2px}",
+      ".hhr-kicker{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-title{margin-top:6px;font-family:var(--display);font-weight:400;font-size:56px;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}",
+      ".hhr-count{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:6px 14px;background:var(--black);color:var(--white)}",
+      ".hhr-count b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}",
+      ".hhr-count span{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px}",
+      ".hhr-dow{padding-bottom:2px;text-align:center;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-day{position:relative;min-height:92px;padding:7px 7px 7px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.28)}",
+      ".hhr-day b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}",
+      ".hhr-day i{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.06em}",
+      ".hhr-day em{font-family:var(--display);font-style:normal;font-size:14px;line-height:1;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:anywhere}",
+      ".hhr-day--pad{background:none;min-height:0}",
+      ".hhr-day--game{background:var(--white)}",
+      ".hhr-day--away{background:var(--red);color:var(--white)}",
+      ".hhr-day--nye{background:var(--yellow)}",
+      ".hhr-day--a{padding-bottom:14px}",
+      ".hhr-day--b{padding-top:14px}",
+      ".hhr-day.is-past{opacity:.55}",
+      ".hhr-day.is-next{box-shadow:inset 0 0 0 3px var(--black)}",
+      ".hhr-day.is-today:not(.is-next){box-shadow:inset 0 0 0 3px var(--black)}",
+      ".hhr-cta{margin-top:5px;padding:3px 4px;display:block;background:var(--white);color:var(--black);font-weight:700;font-size:12px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;text-align:center}",
+      ".hhr-cta:hover{background:var(--black);color:var(--white)}",
+      ".hhr-tab{position:absolute;left:50%;bottom:-10px;z-index:2;transform:translateX(-50%);padding:3px 9px;background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-games{display:grid;gap:8px;margin-top:20px}",
+      ".hhr-game{display:grid;grid-template-columns:84px minmax(0,1fr) 124px;background:var(--white)}",
+      ".hhr-gdate{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--black);color:var(--white)}",
+      ".hhr-gdate span{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-gdate b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;white-space:nowrap}",
+      ".hhr-game--nye .hhr-gdate{background:var(--yellow);color:var(--black)}",
+      ".hhr-gmain{padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}",
+      ".hhr-gtitle{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}",
+      ".hhr-gsub{font-weight:700;font-size:13px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}",
+      ".hhr-gnote{font-weight:700;font-size:12px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}",
+      ".hhr-gnote--soft{font-weight:400;font-size:13px;text-transform:none;letter-spacing:0}",
+      ".hhr-gbtns{padding:8px 10px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}",
+      ".hhr-b{min-height:34px;padding:0 8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-align:center}",
+      ".hhr-b--tix{background:var(--black);color:var(--white)}",
+      ".hhr-b--tix:hover{background:var(--grey)}",
+      ".hhr-b--bun{background:var(--dark-red);color:var(--white)}",
+      ".hhr-b--bun:hover{background:var(--black)}",
+      ".hhr-b--cw{background:var(--teal);color:var(--black)}",
+      ".hhr-b--cw:hover{background:var(--black);color:var(--white)}",
+      ".hhr-b--prev{border:2px solid var(--black);color:var(--black)}",
+      ".hhr-b--prev:hover{background:var(--black);color:var(--white)}",
+      ".hhr-game.is-past{opacity:.6}",
+      ".hhr-game.is-past .hhr-gbtns{display:none}",
+      ".hhr-offers{margin-top:24px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--black)}",
+      ".hhr-o{min-height:72px;padding:12px 10px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:.03em;text-transform:uppercase}",
+      ".hhr-offers.is-one{grid-template-columns:1fr}",
+      ".hhr-o--bun{background:var(--red);color:var(--white)}",
+      ".hhr-o--bun:hover{background:var(--dark-red)}",
+      ".hhr-o--hol{background:var(--white);color:var(--black)}",
+      ".hhr-o--hol:hover{background:var(--yellow)}",
+      ".hhr-next{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}",
+      ".hhr-next.is-past{display:none}",
+      ".hhr-next-k{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}",
+      ".hhr-next-t{margin-top:2px;font-family:var(--display);font-size:20px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}",
+      ".hhr-next-b{display:flex;flex-wrap:wrap;gap:8px}",
+      ".hhr-b--out{min-height:36px;padding:0 14px;border:2px solid var(--black);color:var(--black)}",
+      ".hhr-b--out:hover{background:var(--black);color:var(--white)}",
+      "@media (max-width:480px){.hhr{padding:16px}}",
+      "@container (max-width:470px){.hhr-title{font-size:42px}.hhr-cal{gap:3px}.hhr-day{min-height:76px;padding:4px}.hhr-day b{font-size:21px}.hhr-day em{font-size:10px;letter-spacing:0}.hhr-game{grid-template-columns:72px minmax(0,1fr)}.hhr-cta{font-size:10px;padding:2px 2px;letter-spacing:0}.hhr-tab{left:0;transform:none;padding:2px 6px;font-size:10px}.hhr-day--a{padding-bottom:16px}.hhr-day--b{padding-top:16px}.hhr-gdate b{font-size:22px}.hhr-gtitle{font-size:19px}.hhr-gbtns{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;padding:12px 10px 10px}.hhr-b{flex:1 1 96px}.hhr-offers{grid-template-columns:1fr}}"
+    ].join("\n"),
+    render: function (el, ctx) {
+      var R = ctx.data.holidayRun;
+      if (!R) throw new Error("data.js has no usable holidayRun block");
+      var links = ctx.data.links, lid = uid("holiday"), DAY = 86400000;
+      var gameBy = {}; R.games.forEach(function (g) { gameBy[g.game.date] = g; });
+      var tabDate = ""; R.games.forEach(function (g) { if (!tabDate && g.bundle) tabDate = g.game.date; });
+      function at(ms) { return ms ? ' data-at="' + ms + '"' : ""; }
+      function day(i) { var p = R.start.split("-").map(Number); return ymd(p[0], p[1], p[2] + i); }
+      var lead = new Date(Date.UTC.apply(null, R.start.split("-").map(function (v, i) { return i === 1 ? v - 1 : v; }))).getUTCDay();
+      var cal = "", dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      dows.forEach(function (d) { cal += '<li class="hhr-dow">' + d + "</li>"; });
+      for (var p = 0; p < lead; p++) cal += '<li class="hhr-day hhr-day--pad" aria-hidden="true"></li>';
+      var cells = [];
+      for (var i = 0; i < R.days; i++) {
+        var date = day(i), idx = lead + i, g = gameBy[date], away = R.away && R.away.date === date ? R.away : null, cls = "hhr-day", inner = "", end = "";
+        if (g) { cls += " hhr-day--game"; end = g.game._end; if (g.nye) cls += " hhr-day--nye"; }
+        if (away) { cls += " hhr-day--game hhr-day--away"; end = away._tip + GAME_HOURS * 3600000; }
+        if (g && date === tabDate) cls += " hhr-day--a";
+        cells.push({ date: date, idx: idx, g: g });
+        var inside = '<div><b>' + (+date.slice(8)) + "</b><i>" + esc(fmt(date, { month: "short" }).toUpperCase()) + "</i></div>";
+        if (g) inside += "<em>" + esc(g.short) + "</em>";
+        if (g && date === tabDate && R.bundle) inside += '<span class="hhr-tab"' + at(R.bundle.hideAt) + ">Bundle</span>";
+        if (away) {
+          inside += "<em>" + esc(away.short) + "</em>";
+          if (away.cta && away.url) inside += '<a class="hhr-cta"' + ext(away.url) + ' aria-label="' + esc(away.opp ? away.opp + " tickets, " + away.cta + " for Hawks fans" : away.cta) + '"' + at(away._tip) + ">" + esc(away.cta) + "</a>";
+        }
+        cal += '<li class="' + cls + '" data-date="' + date + '"' + (end ? ' data-end="' + end + '"' : "") + ">" + inside + "</li>";
+      }
+      /* Cells under a bundle tab get room for it. */
+      var tabIdx = -1; cells.forEach(function (c) { if (c.date === tabDate) tabIdx = c.idx; });
+      if (tabIdx >= 0) cal = cal.replace(new RegExp('(<li class="hhr-day[^"]*)(" data-date="' + day(tabIdx + 7 - lead) + '")'), function (m, a, b) { return /hhr-day--game/.test(a) ? a + " hhr-day--b" + b : m; });
+
+      function btn(cls, label, url, extra, aria) { return url ? '<a class="hhr-b ' + cls + '"' + ext(url) + (aria ? ' aria-label="' + esc(aria) + '"' : "") + (extra || "") + ">" + label + "</a>" : ""; }
+      var rows = "";
+      R.games.forEach(function (x) {
+        var g = x.game, notes = "";
+        if (x.note) notes += '<p class="hhr-gnote">' + esc(x.note) + "</p>";
+        if (x.note2) notes += '<p class="hhr-gnote hhr-gnote--soft">' + esc(x.note2) + "</p>";
+        if (x.bundleNote && R.bundle) notes += '<p class="hhr-gnote"' + at(R.bundle.hideAt) + ">" + esc(x.bundleNote) + "</p>";
+        var b = btn("hhr-b--tix", "Tickets", U.tickets(g), "", "Tickets, Hawks v " + g.opp) +
+          (x.bundle ? btn("hhr-b--bun", "Bundle", R.bundle.url, at(R.bundle.hideAt), "Bundle tickets") : "") +
+          btn("hhr-b--cw", "Court Walk", g.courtWalk, at(g._cwOff), "Court Walk tickets, Hawks v " + g.opp) +
+          btn("hhr-b--prev", "Game preview", g.preview, "", "Game preview, Hawks v " + g.opp);
+        rows += '<li class="hhr-game' + (x.nye ? " hhr-game--nye" : "") + '" data-date="' + g.date + '" data-end="' + g._end + '">' +
+          '<div class="hhr-gdate"><span>' + esc(U.dow(g.date)) + "</span><b>" + esc(U.dm(g.date).toUpperCase()) + "</b></div>" +
+          '<div class="hhr-gmain"><p class="hhr-gtitle">Hawks vs ' + esc(g.opp) + '</p><p class="hhr-gsub">' + esc(U.time(g.tip)) + " · " + esc(ctx.data.venue) + "</p>" + notes + "</div>" +
+          '<div class="hhr-gbtns">' + b + "</div></li>";
+      });
+      var bundleCount = 0; R.games.forEach(function (x) { if (x.bundle) bundleCount++; });
+      var offers = "";
+      if (R.bundle && bundleCount) offers += '<a class="hhr-o hhr-o--bun"' + ext(R.bundle.url) + at(R.bundle.hideAt) + ">Get the bundle<br>" + R.games.filter(function (x) { return x.bundle; }).map(function (x) { return +x.game.date.slice(8); }).join(" + ") + " " + esc(fmt(tabDate, { month: "short" })) + "</a>";
+      if (links.hospitalityContact) offers += '<a class="hhr-o hhr-o--hol"' + ext(links.hospitalityContact) + ">Hollywood seats<br>Courtside</a>";
+      var f = R.following, nxt = "";
+      if (f) nxt = '<div class="hhr-next" data-end="' + f._end + '"><div><p class="hhr-next-k">' + esc(R.next) + '</p><p class="hhr-next-t">' + esc(U.dow(f.date)) + " " + esc(U.dm(f.date)) + " vs " + esc(f.opp) + '</p></div><div class="hhr-next-b">' +
+        btn("hhr-b--out", "Tickets", U.tickets(f), "", "Tickets, Hawks v " + f.opp) + btn("hhr-b--out", "Court Walk", f.courtWalk, at(f._cwOff), "Court Walk tickets, Hawks v " + f.opp) + "</div></div>";
+      var calLabel = "Hawks games, " + fmt(R.start, { day: "numeric", month: "long" }) + " to " + fmt(R.end, { day: "numeric", month: "long" });
+      el.innerHTML = '<section class="hhr" aria-labelledby="' + lid + '-h">' +
+        (R.kicker ? '<p class="hhr-kicker">' + esc(R.kicker) + "</p>" : "") +
+        (R.title ? '<h2 class="hhr-title" id="' + lid + '-h">' + esc(R.title) + "</h2>" : "") +
+        '<p class="hhr-count" hidden><b></b><span></span></p>' +
+        '<ol class="hhr-cal" aria-label="' + esc(calLabel) + '">' + cal + "</ol>" +
+        '<ul class="hhr-games">' + rows + "</ul>" +
+        (offers ? '<div class="hhr-offers">' + offers + "</div>" : "") + nxt + "</section>";
+      var root = el.firstChild, count = root.querySelector(".hhr-count"), num = count.querySelector("b"), lab = count.querySelector("span");
+      var days = [].slice.call(root.querySelectorAll(".hhr-day[data-date]")), stamped = [].slice.call(root.querySelectorAll("[data-end]")), timed = [].slice.call(root.querySelectorAll("[data-at]"));
+      function dn(date) { var a = date.split("-").map(Number); return Date.UTC(a[0], a[1] - 1, a[2]) / DAY; }
+      return {
+        update: function (s) {
+          var t = parts(s.now), today = t.year + "-" + ("0" + t.month).slice(-2) + "-" + ("0" + t.day).slice(-2);
+          stamped.forEach(function (x) { x.classList.toggle("is-past", s.now >= +x.getAttribute("data-end")); });
+          timed.forEach(function (x) { x.hidden = s.now >= +x.getAttribute("data-at"); });
+          [].forEach.call(root.querySelectorAll(".hhr-offers"), function (b) { b.classList.toggle("is-one", b.querySelectorAll(".hhr-o:not([hidden])").length === 1); });
+          var next = null;
+          days.forEach(function (x) {
+            x.classList.remove("is-next");
+            x.classList.toggle("is-today", x.getAttribute("data-date") === today);
+            if (!next && x.classList.contains("hhr-day--game") && !x.classList.contains("is-past")) next = x;
+          });
+          if (!next) { count.hidden = true; return; }
+          next.classList.add("is-next");
+          var n = dn(next.getAttribute("data-date")) - dn(today);
+          num.textContent = n <= 0 ? "TODAY" : String(n);
+          lab.textContent = n <= 0 ? "Game day" : n === 1 ? "Day to next game" : "Days to next game";
+          count.hidden = false;
+        }
+      };
     }
   };
 
