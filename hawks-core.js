@@ -3263,7 +3263,8 @@
       var bundleCount = 0; R.games.forEach(function (x) { if (x.bundle) bundleCount++; });
       var offers = "";
       if (R.bundle && bundleCount) offers += '<a class="hhr-o hhr-o--bun"' + ext(R.bundle.url) + at(R.bundle.hideAt) + ">Get the bundle<br>" + R.games.filter(function (x) { return x.bundle; }).map(function (x) { return +x.game.date.slice(8); }).join(" + ") + " " + esc(fmt(tabDate, { month: "short" })) + "</a>";
-      if (links.hospitalityContact) offers += '<a class="hhr-o hhr-o--hol"' + ext(links.hospitalityContact) + ">Hollywood seats<br>Courtside</a>";
+      var hol = links.hollywoodSeats || links.hospitalityContact;
+      if (hol) offers += '<a class="hhr-o hhr-o--hol"' + ext(hol) + ">Hollywood seats<br>Courtside</a>";
       var f = R.following, nxt = "";
       if (f) nxt = '<div class="hhr-next" data-end="' + f._end + '"><div><p class="hhr-next-k">' + esc(R.next) + '</p><p class="hhr-next-t">' + esc(U.dow(f.date)) + " " + esc(U.dm(f.date)) + " vs " + esc(f.opp) + '</p></div><div class="hhr-next-b">' +
         btn("hhr-b--out", "Tickets", U.tickets(f), "", "Tickets, Hawks v " + f.opp) + btn("hhr-b--out", "Court Walk", f.courtWalk, at(f._cwOff), "Court Walk tickets, Hawks v " + f.opp) + "</div></div>";

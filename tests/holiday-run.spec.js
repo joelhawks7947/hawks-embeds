@@ -17,7 +17,7 @@ test("renders the calendar, four home games, offers and the 6 Jan strip from dat
   expect(await page.locator(HR + " .hhr-gtitle").allTextContents()).toEqual(["Hawks vs Melbourne United", "Hawks vs New Zealand Breakers", "Hawks vs South East Melbourne Phoenix", "Hawks vs Cairns Taipans"]);
   await expect(page.locator(HR + " .hhr-gnote").first()).toHaveText("Bonus: free Women's A-League ticket next door");
   await expect(page.locator(HR + " .hhr-next-t")).toHaveText("Wed 6 Jan vs Perth Wildcats");
-  await expect(page.locator(HR + " .hhr-o--hol")).toHaveAttribute("href", "https://corporate.illawarra-hawks.com.au/#contact");
+  await expect(page.locator(HR + " .hhr-o--hol")).toHaveAttribute("href", "https://www.hawks.com.au/pages/hollywood-seats");
   await expect(page.locator(HR + " .hhr-count")).toContainText("3Days to next game");
   expect(log.errors).toEqual([]);
 });
