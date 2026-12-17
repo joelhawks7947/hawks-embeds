@@ -65,6 +65,8 @@ window.HAWKS_DATA = {
     hospitality: "https://corporate.illawarra-hawks.com.au/",
     /* The enquiry form on the hospitality site (it has a Hollywood seat dropdown) */
     hospitalityContact: "https://corporate.illawarra-hawks.com.au/#contact",
+    /* The Court Walk landing page (Holiday Run Court Walk buttons; a button still only shows for games with a courtWalk link below) */
+    courtWalkPage: "https://www.hawks.com.au/pages/court-walk",
     /* The Hollywood seats landing page (Holiday Run button) */
     hollywoodSeats: "https://www.hawks.com.au/pages/hollywood-seats",
     phone:       "tel:1300142957",

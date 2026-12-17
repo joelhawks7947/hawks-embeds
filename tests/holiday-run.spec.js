@@ -75,3 +75,10 @@ test("a Game preview button appears on a game once its preview link is in data.j
   await expect(page.locator(HR + " .hhr-b--prev")).toHaveAttribute("href", PREV);
   await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-20"] .hhr-b--prev')).toHaveText("Game preview");
 });
+
+test("every Court Walk button goes to the Court Walk landing page, still only on games that have one", async ({ page }) => {
+  await open(page, "2026-12-17T12:00");
+  const hrefs = await page.locator(HR + " .hhr-b--cw, " + HR + ' .hhr-b--out[aria-label^="Court Walk"]').evaluateAll((e) => e.map((x) => x.getAttribute("href")));
+  expect(hrefs).toEqual(Array(3).fill("https://www.hawks.com.au/pages/court-walk"));
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-27"] .hhr-b--cw')).toHaveCount(0);
+});

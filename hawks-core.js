@@ -3253,7 +3253,7 @@
         if (x.bundleNote && R.bundle) notes += '<p class="hhr-gnote"' + at(R.bundle.hideAt) + ">" + esc(x.bundleNote) + "</p>";
         var b = btn("hhr-b--tix", "Tickets", U.tickets(g), "", "Tickets, Hawks v " + g.opp) +
           (x.bundle ? btn("hhr-b--bun", "Bundle", R.bundle.url, at(R.bundle.hideAt), "Bundle tickets") : "") +
-          btn("hhr-b--cw", "Court Walk", g.courtWalk, at(g._cwOff), "Court Walk tickets, Hawks v " + g.opp) +
+          btn("hhr-b--cw", "Court Walk", g.courtWalk && (links.courtWalkPage || g.courtWalk), at(g._cwOff), "Court Walk tickets, Hawks v " + g.opp) +
           btn("hhr-b--prev", "Game preview", g.preview, "", "Game preview, Hawks v " + g.opp);
         rows += '<li class="hhr-game' + (x.nye ? " hhr-game--nye" : "") + '" data-date="' + g.date + '" data-end="' + g._end + '">' +
           '<div class="hhr-gdate"><span>' + esc(U.dow(g.date)) + "</span><b>" + esc(U.dm(g.date).toUpperCase()) + "</b></div>" +
@@ -3267,7 +3267,7 @@
       if (hol) offers += '<a class="hhr-o hhr-o--hol"' + ext(hol) + ">Hollywood seats<br>Courtside</a>";
       var f = R.following, nxt = "";
       if (f) nxt = '<div class="hhr-next" data-end="' + f._end + '"><div><p class="hhr-next-k">' + esc(R.next) + '</p><p class="hhr-next-t">' + esc(U.dow(f.date)) + " " + esc(U.dm(f.date)) + " vs " + esc(f.opp) + '</p></div><div class="hhr-next-b">' +
-        btn("hhr-b--out", "Tickets", U.tickets(f), "", "Tickets, Hawks v " + f.opp) + btn("hhr-b--out", "Court Walk", f.courtWalk, at(f._cwOff), "Court Walk tickets, Hawks v " + f.opp) + "</div></div>";
+        btn("hhr-b--out", "Tickets", U.tickets(f), "", "Tickets, Hawks v " + f.opp) + btn("hhr-b--out", "Court Walk", f.courtWalk && (links.courtWalkPage || f.courtWalk), at(f._cwOff), "Court Walk tickets, Hawks v " + f.opp) + "</div></div>";
       var calLabel = "Hawks games, " + fmt(R.start, { day: "numeric", month: "long" }) + " to " + fmt(R.end, { day: "numeric", month: "long" });
       el.innerHTML = '<section class="hhr" aria-labelledby="' + lid + '-h">' +
         (R.kicker ? '<p class="hhr-kicker">' + esc(R.kicker) + "</p>" : "") +
