@@ -63,8 +63,8 @@ window.HAWKS_DATA = {
     transport:   "https://www.wsec.com.au/transport",
     instagram:   "https://www.instagram.com/lowercrownquarter/",
     hospitality: "https://corporate.illawarra-hawks.com.au/",
-    /* The enquiry form on the hospitality site (it has a Hollywood seat dropdown) */
-    hospitalityContact: "https://corporate.illawarra-hawks.com.au/#contact",
+    /* The game day page on the hospitality site (it has a Hollywood button) */
+    hospitalityContact: "https://corporate.illawarra-hawks.com.au/gameday",
     /* The Court Walk landing page (Holiday Run Court Walk buttons; a button still only shows for games with a courtWalk link below) */
     courtWalkPage: "https://www.hawks.com.au/pages/court-walk",
     /* The Hollywood seats landing page (Holiday Run button) */
@@ -207,7 +207,7 @@ window.HAWKS_DATA = {
       alt:"Every game, $19.79. Great seats, community price. Hawks fans flex and cheer in the crowd, with a young fan in ear defenders held up at the front", video:""
     },
     "courtside": {
-      overline:"Premium courtside seats", heading:"Get closer to the action.", note:"Choose Hollywood seats from the dropdown on the enquiry form.",
+      overline:"Premium courtside seats", heading:"Get closer to the action.", note:"Click on the 'Hollywood' button.",
       body:"Experience Hawks basketball from premium courtside seats, where you're right on the edge of every play.",
       button:"Secure your courtside seats now 🏀", link:"hospitalityContact",
       image:"https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6ad57992c677397c9b2f569a_Premium%20Seating_4x5.jpg",
