@@ -1390,8 +1390,8 @@
       ".hkt .hkt__h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,5cqw,38px);line-height:1;letter-spacing:0.005em;color:var(--k);}",
       ".hkt .hkt__sub{font-size:14px;color:var(--mute);}",
       ".hkt .hkt__games{list-style:none;border-top:4px solid var(--k);}",
-      ".hkt .hkt__game{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:12px 20px;padding:18px 0;border-bottom:1px solid var(--line);list-style:none;}",
-      ".hkt .hkt__game--next{background:var(--soft);padding:18px 16px;margin:0;border-bottom:1px solid var(--line);}",
+      ".hkt .hkt__game{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:12px 20px;padding:18px 16px;border-bottom:1px solid var(--line);list-style:none;}",
+      ".hkt .hkt__game--next{background:var(--soft);box-shadow:inset 4px 0 0 var(--r);}",
       ".hkt .hkt__dow{display:block;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--mute);}",
       ".hkt .hkt__dm{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;white-space:nowrap;}",
       ".hkt .hkt__opp{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(20px,3cqw,26px);line-height:1.05;text-transform:uppercase;letter-spacing:0.005em;}",
@@ -1434,7 +1434,7 @@
       ".hkt .hkt__ga{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;}",
       ".hkt .hkt__ga .hkt__btn{flex:1 1 100%;}",
       ".hkt .hkt__more{justify-content:flex-start;}",
-      ".hkt .hkt__game--next{padding:18px 12px;}",
+      ".hkt .hkt__game{padding:18px 12px;}",
       "}",
       "@media (prefers-reduced-motion:reduce){.hkt .hkt__btn,.hkt .hkt__card a,.hkt .hkt__cg i{transition:none;}.hkt .hkt__btn:active,.hkt .hkt__card a:hover,.hkt .hkt__card a:active,.hkt .hkt__card a:hover .hkt__cg i{transform:none;}}",
       "@media (prefers-reduced-transparency:reduce){.hkt .hkt__btn--ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:#333;}}",
@@ -1461,11 +1461,11 @@
         (guide ? '<a class="hkt__btn hkt__btn--ghost"' + ext(guide) + ">Game Day Guide</a>" : "") + "</div></header>" +
         '<div class="hkt__sec hkt__gsec" hidden><div class="hkt__sh"><h2 class="hkt__h2">Pick your game</h2><p class="hkt__sub hkt__gcount"></p></div><ul class="hkt__games"></ul>' +
         '<button class="hkt__btn hkt__btn--dark hkt__showall" type="button" hidden></button></div>' +
-        section("Just come to the game", "Straight to the seats", [
+        section("Grab your seats", "Straight to the seats", [
           card(L.tickets1979Page, "$19.79 Tickets", "One price for Ruby and Ruby Plus seats. Limited numbers at each home game.", "See how it works", "hkt__card--feat", '<span class="hkt__price"><sup>$</sup>19.79</span>'),
           card(L.generalAdmissionPage, "Family and Mates", "General admission for the family or the whole group of mates. See the details, then book on Ticketmaster.", "See the details")
         ]) +
-        section("Make it a night", "Closer to the action", [
+        section("Upgrade your night", "Closer to the action", [
           card(L.hollywoodSeats, "Hollywood Seats", "Courtside seats with in-seat service and a membership pack. Book by enquiry.", "Enquire"),
           card(L.preGameFunctionPage, "VIP Pre-Game Function", "Start your night before tip-off. Book through Eventbrite.", "See the function"),
           card(L.courtWalkPage, "Court Walk", "Step onto the court at " + H.data.venue + ". Details and tickets.", "Court Walk")
