@@ -71,6 +71,14 @@ window.HAWKS_DATA = {
     hollywoodSeats: "https://www.hawks.com.au/pages/hollywood-seats",
     phone:       "tel:1300142957",
 
+    /* TICKETS PAGE (data-hawks="tickets"): the pages each card goes to. Leave one "" to hide its card. */
+    tickets1979Page:       "https://www.hawks.com.au/pages/1979",
+    generalAdmissionPage:  "https://www.hawks.com.au/pages/general-admission-tickets",
+    preGameFunctionPage:   "https://www.hawks.com.au/pages/pre-game-function",
+    flexiPage:             "https://www.hawks.com.au/pages/flexi",
+    /* Group enquiry form (Typeform). Leave "" to show only the phone number. */
+    groupForm:             "https://illawarrahawks.typeform.com/to/ldprCJhI?typeform-source=www.hawks.com.au",
+
     /* Where the game preview button goes when a game has no preview yet */
     newsListing: "https://www.hawks.com.au/news",
 

@@ -34,6 +34,15 @@ In **News recaps and previews** (the fallback goes to the Game Day Guide):
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
+### Tickets page (the one place to link to from articles)
+
+For a Webflow page such as hawks.com.au/pages/tickets, same width as the Game Day Guide. It shows every upcoming home game with its own Tickets, Court Walk and pre-game function links (finished games drop off 2 hours after tip-off, like the other embeds), then the ways to buy that aren't tied to one game. Games and links come from `data.js`; the page links (`tickets1979Page`, `generalAdmissionPage`, `preGameFunctionPage`, `flexiPage`, `groupForm`) sit in `links`. Leave one empty to hide its card.
+
+```html
+<div data-hawks="tickets"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Buy tickets to Hawks home games</a></div>
+<script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
+```
+
 ### Upcoming home games
 
 ```html
