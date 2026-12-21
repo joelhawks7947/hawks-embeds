@@ -1363,7 +1363,7 @@
      2 hours after tip-off, like every other embed), then the ways to buy that are not tied to
      one game. Everything comes from data.js: games, links.* and defaultTickets. A card whose link
      is empty in data.js is left out. */
-  var HKT_SHOW = 4;
+  var HKT_SHOW = 2;
   M["tickets"] = {
     css: [
       ".hkt{--r:#FF0013;--dr:#BF0000;--k:#000;--w:#FFF;--g:#373737;--mute:#6B6B6B;--line:#E2E2E2;--soft:#F4F4F4;--e:cubic-bezier(0.22,1,0.36,1);--sp:cubic-bezier(0.34,1.56,0.64,1);box-sizing:border-box;display:block;max-width:870px;margin:0 auto;padding:0;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:var(--k);text-align:left;-webkit-font-smoothing:antialiased;}",

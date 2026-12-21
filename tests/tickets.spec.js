@@ -16,12 +16,12 @@ test("lists only upcoming games, next game first, each with its own ticket link"
   expect(log.errors).toEqual([]);
 });
 
-test("four games show, the rest sit behind Show all", async ({ page }) => {
+test("two games show, the rest sit behind Show all", async ({ page }) => {
   await open(page, "/test/tickets.html?hk_now=2026-12-21T12:00");
   const rows = page.locator(T + " .hkt__game");
   const total = await rows.count();
-  expect(total).toBeGreaterThan(4);
-  await expect(page.locator(T + " .hkt__game:visible")).toHaveCount(4);
+  expect(total).toBeGreaterThan(2);
+  await expect(page.locator(T + " .hkt__game:visible")).toHaveCount(2);
   await page.locator(T + " .hkt__showall").click();
   await expect(page.locator(T + " .hkt__game:visible")).toHaveCount(total);
 });
