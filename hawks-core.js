@@ -1461,11 +1461,11 @@
         (guide ? '<a class="hkt__btn hkt__btn--ghost"' + ext(guide) + ">Game Day Guide</a>" : "") + "</div></header>" +
         '<div class="hkt__sec hkt__gsec" hidden><div class="hkt__sh"><h2 class="hkt__h2">Pick your game</h2><p class="hkt__sub hkt__gcount"></p></div><ul class="hkt__games"></ul>' +
         '<button class="hkt__btn hkt__btn--dark hkt__showall" type="button" hidden></button></div>' +
-        section("Just come to the game", "Straight to the seats", [
+        section("Grab your seats", "Straight to the seats", [
           card(L.tickets1979Page, "$19.79 Tickets", "One price for Ruby and Ruby Plus seats. Limited numbers at each home game.", "See how it works", "hkt__card--feat", '<span class="hkt__price"><sup>$</sup>19.79</span>'),
           card(L.generalAdmissionPage, "Family and Mates", "General admission for the family or the whole group of mates. See the details, then book on Ticketmaster.", "See the details")
         ]) +
-        section("Make it a night", "Closer to the action", [
+        section("Upgrade your night", "Closer to the action", [
           card(L.hollywoodSeats, "Hollywood Seats", "Courtside seats with in-seat service and a membership pack. Book by enquiry.", "Enquire"),
           card(L.preGameFunctionPage, "VIP Pre-Game Function", "Start your night before tip-off. Book through Eventbrite.", "See the function"),
           card(L.courtWalkPage, "Court Walk", "Step onto the court at " + H.data.venue + ". Details and tickets.", "Court Walk")
