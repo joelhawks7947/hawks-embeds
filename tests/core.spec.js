@@ -104,7 +104,7 @@ test.describe("in the browser", () => {
       await page.goto("/test/");
       await page.waitForTimeout(500);
       const links = await page.$$eval("[data-hawks]", (els) => els.map((e) => e.querySelector("a") && e.querySelector("a").href));
-      expect(links).toHaveLength(32);
+      expect(links).toHaveLength(33);
       links.forEach((h) => expect(h).toMatch(/^https:\/\//));
       expect(log.errors.join("\n")).toMatch(/\[hawks\]|SyntaxError/);
     });
@@ -116,7 +116,7 @@ test.describe("in the browser", () => {
     await page.goto("/test/");
     await page.waitForTimeout(500);
     const links = await page.$$eval("[data-hawks]", (els) => els.map((e) => !e.hasAttribute("data-hawks-ready") && e.querySelector("a") && e.querySelector("a").href));
-    expect(links).toHaveLength(32);
+    expect(links).toHaveLength(33);
     links.forEach((h) => expect(h).toMatch(/^https:\/\//));
     expect(log.errors.join("\n")).toContain("[hawks] could not load");
   });
