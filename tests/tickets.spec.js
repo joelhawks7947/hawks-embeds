@@ -47,7 +47,7 @@ test("a card with an empty link in data.js is left out", async ({ page }) => {
 test("jump links in the banner scroll to their cards", async ({ page }) => {
   await open(page, "/test/tickets.html?hk_now=2026-12-21T12:00");
   const jump = page.locator(T + " .hkt__jump a");
-  await expect(jump).toHaveText(["Hollywood", "Pre-Game", "Court Walk", "Flexi", "Groups"]);
+  await expect(jump).toHaveText(["Hollywood", "VIP Pre-Game", "Court Walk", "Flexi", "Groups"]);
   await jump.filter({ hasText: "Flexi" }).click();
   const target = page.locator(T + ' [data-jump="flexi"]');
   await expect(target).toBeInViewport();
@@ -58,5 +58,5 @@ test("jump links in the banner scroll to their cards", async ({ page }) => {
 test("a jump link is left out when its offer has no link in data.js", async ({ page }) => {
   await useData(page, (d) => { d.links.flexiPage = ""; });
   await open(page, "/test/tickets.html?hk_now=2026-12-21T12:00");
-  await expect(page.locator(T + " .hkt__jump a")).toHaveText(["Hollywood", "Pre-Game", "Court Walk", "Groups"]);
+  await expect(page.locator(T + " .hkt__jump a")).toHaveText(["Hollywood", "VIP Pre-Game", "Court Walk", "Groups"]);
 });

@@ -1460,7 +1460,7 @@
         return inner ? '<div class="hkt__sec"><div class="hkt__sh"><h2 class="hkt__h2">' + esc(title) + '</h2><p class="hkt__sub">' + esc(sub) + '</p></div><ul class="hkt__grid' + (cols3 ? " hkt__grid--3" : "") + '">' + inner + "</ul></div>" : "";
       }
       var buy = H.data.defaultTickets, guide = L.gameDayGuide;
-      var jumpLinks = [["hollywood", "Hollywood", L.hollywoodSeats], ["pregame", "Pre-Game", L.preGameFunctionPage], ["courtwalk", "Court Walk", L.courtWalkPage],
+      var jumpLinks = [["hollywood", "Hollywood", L.hollywoodSeats], ["pregame", "VIP Pre-Game", L.preGameFunctionPage], ["courtwalk", "Court Walk", L.courtWalkPage],
         ["flexi", "Flexi", L.flexiPage], ["groups", "Groups", L.groupForm || L.phone]].map(function (j) {
         return j[2] ? '<a href="#' + j[0] + '" data-to="' + j[0] + '">' + j[1] + "</a>" : "";
       }).join("");
