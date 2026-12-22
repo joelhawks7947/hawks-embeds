@@ -34,6 +34,15 @@ In **News recaps and previews** (the fallback goes to the Game Day Guide):
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
+### Tickets page (the one place to link to from articles)
+
+For a Webflow page such as hawks.com.au/pages/tickets, same width as the Game Day Guide. It shows every upcoming home game with its own Tickets, Court Walk and pre-game function links (finished games drop off 2 hours after tip-off, like the other embeds), then the ways to buy that aren't tied to one game. Games and links come from `data.js`; the page links (`tickets1979Page`, `generalAdmissionPage`, `preGameFunctionPage`, `flexiPage`, `groupForm`) sit in `links`. Leave one empty to hide its card.
+
+```html
+<div data-hawks="tickets"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Buy tickets to Hawks home games</a></div>
+<script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
+```
+
 ### Upcoming home games
 
 ```html
@@ -371,7 +380,9 @@ Everything you'd change lives in **[`data.js`](data.js)**.
 | Add a game preview | That game's `preview:""` becomes `preview:"https://www.hawks.com.au/news/game-preview-..."` |
 | Add or remove a Hawks Court Walk | That game's `courtWalk:""` becomes `courtWalk:"https://www.eventbrite.com.au/e/..."` (the teal Court Walk tickets button appears). Set it back to `""` to remove it. The button disappears by itself 4 hours before the Court Walk (the pre-game function time). |
 | Change where a home game is shown on TV | That game's `watch:"ESPN"` in the `games` list (Saturday games: `watch:"ESPN, 9Go! and 9Now"`). From 12 hours before tip-off, the next home game panel shows "Can't make it to WIN Entertainment Centre? Watch live on ESPN from 7:30pm AEDT." under the tickets, then "Watch live on ESPN." under the date during the game. `watch:""` hides the line. Check the Nine channel for Saturday games against the NBL broadcast schedule. |
-| Mark a home game as sold out | That game's `soldOut:false` becomes `soldOut:true`. The ticket panels disappear and "Sold out. Watch live on ESPN from 7:30pm AEDT." shows under the date (straight away, not just on game day) Set it back to `false` if more tickets are released. |
+| Change the line above "See ticket options" in the next home game panel (it quotes the $19.79 price) | `ticketsLine`, near the top |
+| Change where "See ticket options" goes | `ticketsPage` in the `links` section. `""` brings back the separate Single game and Flexi panels. |
+| Mark a home game as sold out | That game's `soldOut:false` becomes `soldOut:true`. The ticket panel disappears and "Sold out. Watch live on ESPN from 7:30pm AEDT." shows under the date (straight away, not just on game day) Set it back to `false` if more tickets are released. |
 | Give a game its own ticket link | That game's `tickets:""` becomes `tickets:"https://..."`. Leave it `""` to use the default. |
 | Change a time | For example `tip:"19:30"`. Use 24-hour Sydney time; daylight saving is handled for you. |
 | Change the GameLab link or picture (red panel next to the MVP vote) | `gamesHub` (link) and `gameLabImage` (square picture) in the `links` section. Set `gamesHub` to `""` to show Hawks trivia instead. |

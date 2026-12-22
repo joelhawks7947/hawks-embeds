@@ -92,6 +92,7 @@ test("final game night still counts down to game 16", async ({ page }) => {
 
 test("ticket panels and preview button: exact links, target, rel, labels", async ({ page }) => {
   await useData(page, (d) => {
+    d.links.ticketsPage = "";   // the separate panels
     d.links.member = "https://am.ticketmaster.com/thehawks/";   // as when memberships are on sale
     d.games[0].preview = "https://www.hawks.com.au/news/test-preview";
     d.games[1].tickets = "https://www.ticketmaster.com.au/test-game-2";
@@ -131,7 +132,7 @@ test("ticket panels and preview button: exact links, target, rel, labels", async
 });
 
 test("a game with no ticket link of its own uses the default", async ({ page }) => {
-  await useData(page, (d) => { d.games[0].tickets = ""; });
+  await useData(page, (d) => { d.links.ticketsPage = ""; d.games[0].tickets = ""; });
   await open(page, "/test/?hk_now=2026-09-27T12:00");
   await expect(page.locator(NG).first().locator('[data-k="single"]')).toHaveAttribute("href", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493");
 });
@@ -172,6 +173,7 @@ test("no Buy ticket link when the link is empty or a game has no function time",
 });
 
 test("season membership link empty: that panel and the membership line are gone, two panels share the row", async ({ page }) => {
+  await useData(page, (d) => { d.links.ticketsPage = ""; });
   const log = await open(page, "/test/?hk_now=2026-10-23T12:00");
   for (const i of [0, 1]) {
     const ng = page.locator(NG).nth(i);
@@ -192,4 +194,41 @@ test("season membership link empty: that panel and the membership line are gone,
   const [c, d] = await page.locator(NG).first().locator(".hkng__opt").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(d).toBeGreaterThan(c);
   expect(log.errors).toEqual([]);
+});
+
+test("one panel to the tickets page replaces the separate ticket panels", async ({ page }) => {
+  const log = await open(page, "/test/?hk_now=2026-12-22T12:00");
+  for (const i of [0, 1]) {
+    const tix = page.locator(NG).nth(i).locator('[data-k="tix"]');
+    await expect(tix.locator(".hkng__oh")).toHaveText(["Get your tickets"]);
+    await expect(tix.locator(".hkng__ol")).toHaveText("From $19.79 seats to courtside. Pick your game, or pick what suits your night.");
+    await expect(tix.locator("a")).toHaveCount(1);
+    const b = tix.getByRole("link", { name: "See ticket options" });
+    await expect(b).toBeVisible();
+    await expect(b).toHaveAttribute("href", "https://www.hawks.com.au/pages/tickets");
+    await expect(b).not.toHaveAttribute("target", /.*/);
+    await expect(b).not.toHaveAttribute("rel", /.*/);
+  }
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(100);
+    const [panel, row] = await page.locator(NG).first().evaluate((e) => [".hkng__opt", ".hkng__inner"].map((q) => e.querySelector(q).getBoundingClientRect().width));
+    expect(Math.abs(panel - row)).toBeLessThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  expect(log.errors).toEqual([]);
+});
+
+test("empty ticketsLine: no line, button stays", async ({ page }) => {
+  await useData(page, (d) => { d.ticketsLine = ""; });
+  await open(page, "/test/?hk_now=2026-12-22T12:00");
+  await expect(page.locator(NG).first().locator(".hkng__ol")).toHaveCount(0);
+  await expect(page.locator(NG).first().locator('[data-k="options"]')).toBeVisible();
+});
+
+test("on the tickets page itself the panel never links to its own page", async ({ page }) => {
+  await useData(page, (d) => { d.links.ticketsPage = "https://localhost/test/"; });
+  await open(page, "/test/?hk_now=2026-12-22T12:00");
+  await expect(page.locator(NG).first().locator('[data-k="options"]')).toHaveCount(0);
+  await expect(page.locator(NG).first().locator('[data-k="single"]')).toBeVisible();
 });

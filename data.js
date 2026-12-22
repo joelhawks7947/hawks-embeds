@@ -32,6 +32,10 @@ window.HAWKS_DATA = {
   /* Used for any game whose own "tickets" link is left as "" */
   defaultTickets: "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493",
 
+  /* The line above the "See ticket options" button in the next home game panel.
+     It quotes a price, so update it if the $19.79 offer changes or ends. */
+  ticketsLine: "From $19.79 seats to courtside. Pick your game, or pick what suits your night.",
+
   links: {
     /* "Buy ticket" link under "Pre-game function" in the next game's key times.
        Our Eventbrite page lists every function for the season. Leave "" to hide the link. */
@@ -39,6 +43,9 @@ window.HAWKS_DATA = {
 
     /* Ticket options under the next game */
     flexi:  "https://am.ticketmaster.com/thehawks/FLeximemberships",
+    /* Our tickets page. The next home game panel shows one "See ticket options" button to it.
+       "" brings back the separate Single game and Flexi panels. */
+    ticketsPage: "https://www.hawks.com.au/pages/tickets",
     /* Season membership: "" hides the Season membership panel and the "Not sure which option
        suits you?" line under the next game. Paste the link back when NBL28 memberships open
        (it was https://am.ticketmaster.com/thehawks/). */
@@ -63,13 +70,21 @@ window.HAWKS_DATA = {
     transport:   "https://www.wsec.com.au/transport",
     instagram:   "https://www.instagram.com/lowercrownquarter/",
     hospitality: "https://corporate.illawarra-hawks.com.au/",
-    /* The enquiry form on the hospitality site (it has a Hollywood seat dropdown) */
-    hospitalityContact: "https://corporate.illawarra-hawks.com.au/#contact",
+    /* The game day page on the hospitality site (it has a Hollywood button) */
+    hospitalityContact: "https://corporate.illawarra-hawks.com.au/gameday",
     /* The Court Walk landing page (Holiday Run Court Walk buttons; a button still only shows for games with a courtWalk link below) */
     courtWalkPage: "https://www.hawks.com.au/pages/court-walk",
     /* The Hollywood seats landing page (Holiday Run button) */
     hollywoodSeats: "https://www.hawks.com.au/pages/hollywood-seats",
     phone:       "tel:1300142957",
+
+    /* TICKETS PAGE (data-hawks="tickets"): the pages each card goes to. Leave one "" to hide its card. */
+    tickets1979Page:       "https://www.hawks.com.au/pages/1979",
+    generalAdmissionPage:  "https://www.hawks.com.au/pages/general-admission-tickets",
+    preGameFunctionPage:   "https://www.hawks.com.au/pages/pre-game-function",
+    flexiPage:             "https://www.hawks.com.au/pages/flexi",
+    /* Group enquiry form (Typeform). Leave "" to show only the phone number. */
+    groupForm:             "https://illawarrahawks.typeform.com/to/ldprCJhI?typeform-source=www.hawks.com.au",
 
     /* Where the game preview button goes when a game has no preview yet */
     newsListing: "https://www.hawks.com.au/news",
@@ -207,7 +222,7 @@ window.HAWKS_DATA = {
       alt:"Every game, $19.79. Great seats, community price. Hawks fans flex and cheer in the crowd, with a young fan in ear defenders held up at the front", video:""
     },
     "courtside": {
-      overline:"Premium courtside seats", heading:"Get closer to the action.", note:"Choose Hollywood seats from the dropdown on the enquiry form.",
+      overline:"Premium courtside seats", heading:"Get closer to the action.", note:"Click on the 'Hollywood' button.",
       body:"Experience Hawks basketball from premium courtside seats, where you're right on the edge of every play.",
       button:"Secure your courtside seats now 🏀", link:"hospitalityContact",
       image:"https://cdn.prod.website-files.com/689d0b8adfdc2e5ca8e5a604/6ad57992c677397c9b2f569a_Premium%20Seating_4x5.jpg",
