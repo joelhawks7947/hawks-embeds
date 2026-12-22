@@ -38,8 +38,8 @@ test("script blocked: every fallback link is visible, readable and correct", asy
   await page.goto("/test/blocked.html");
   const links = await page.$$eval("[data-hawks] a", (as) => as.map((a) => [a.closest("[data-hawks]").dataset.hawks, a.textContent, a.href, a.offsetHeight > 0]));
   expect(links).toEqual([
-    ["next-game", "Buy tickets to Hawks home games", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493", true],
-    ["upcoming-games", "Tickets to all Hawks home games", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493", true],
+    ["next-game", "Buy tickets to Hawks home games", "https://www.hawks.com.au/pages/tickets", true],
+    ["upcoming-games", "Tickets to all Hawks home games", "https://www.hawks.com.au/pages/tickets", true],
     ["plan-your-night", "Getting to WIN Entertainment Centre", "https://www.wsec.com.au/transport", true],
     ["faq-search", "Search our FAQs", "https://www.hawks.com.au/pages/faqs", true],
     ["trivia-mvp", "Vote for your Game MVP", "https://mvp.illawarra-hawks.com.au/", true],
@@ -50,8 +50,8 @@ test("script blocked: every fallback link is visible, readable and correct", asy
     ["top-10", "Hawks history: all-time top 10 single-game feats", "https://www.hawks.com.au/pages/illawarra-hawks-history", true],
     ["hawks-in-business", "Hawks in Business events", "https://www.hawks.com.au/", true],
     ["offer", "Flexi Memberships", "https://am.ticketmaster.com/thehawks/FLeximemberships", true],
-    ["offer", "Family of 4 tickets", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493", true],
-    ["offer", "Tickets from $30", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493", true],
+    ["offer", "Family of 4 tickets", "https://www.hawks.com.au/pages/tickets", true],
+    ["offer", "Tickets from $30", "https://www.hawks.com.au/pages/tickets", true],
     ["offer", "Premium courtside seats", "https://corporate.illawarra-hawks.com.au/#contact", true],
     ["offer", "VIP pre-game function", "https://www.eventbrite.com.au/o/illawarra-hawks-56775142353", true],
     ["offer", "Hawks Court Walk", "https://www.hawks.com.au/pages/gameday", true],
@@ -59,7 +59,7 @@ test("script blocked: every fallback link is visible, readable and correct", asy
     ["game-countdown", "Enquire about premium courtside seats", "https://corporate.illawarra-hawks.com.au/#contact", true],
     ["next-game", "Next home game, key times and tickets", "https://www.hawks.com.au/pages/gameday", true],
     ["game-preview", "Hawks news and game previews", "https://www.hawks.com.au/news", true],
-    ["upcoming-games", "Tickets to all Hawks home games", "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493", true],
+    ["upcoming-games", "Tickets to all Hawks home games", "https://www.hawks.com.au/pages/tickets", true],
     ["plan-your-night", "Getting to WIN Entertainment Centre", "https://www.wsec.com.au/transport", true],
     ["faq-search", "Search our FAQs", "https://www.hawks.com.au/pages/faqs", true],
     ["trivia-mvp", "Vote for your Game MVP", "https://mvp.illawarra-hawks.com.au/", true],

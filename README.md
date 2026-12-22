@@ -23,7 +23,7 @@ Paste a snippet into a Webflow **Code Embed** element, either on a page or insid
 On the **Game Day Guide page** (the fallback goes to Ticketmaster, since readers are already on the guide):
 
 ```html
-<div data-hawks="next-game"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Buy tickets to Hawks home games</a></div>
+<div data-hawks="next-game"><a href="https://www.hawks.com.au/pages/tickets">Buy tickets to Hawks home games</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
@@ -37,7 +37,7 @@ In **News recaps and previews** (the fallback goes to the Game Day Guide):
 ### Upcoming home games
 
 ```html
-<div data-hawks="upcoming-games"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Tickets to all Hawks home games</a></div>
+<div data-hawks="upcoming-games"><a href="https://www.hawks.com.au/pages/tickets">Tickets to all Hawks home games</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
@@ -172,7 +172,7 @@ Button goes to the Flexi link.
 Button goes to single game tickets (Ticketmaster).
 
 ```html
-<div data-hawks="offer" data-offer="family"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Get your family tickets</a></div>
+<div data-hawks="offer" data-offer="family"><a href="https://www.hawks.com.au/pages/tickets">Get your family tickets</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
@@ -181,7 +181,7 @@ Button goes to single game tickets (Ticketmaster).
 Button goes to single game tickets (Ticketmaster).
 
 ```html
-<div data-hawks="offer" data-offer="tickets-from-30"><a href="https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493">Get tickets to a Hawks game</a></div>
+<div data-hawks="offer" data-offer="tickets-from-30"><a href="https://www.hawks.com.au/pages/tickets">Get tickets to a Hawks game</a></div>
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
