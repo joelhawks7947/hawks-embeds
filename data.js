@@ -32,6 +32,10 @@ window.HAWKS_DATA = {
   /* Used for any game whose own "tickets" link is left as "" */
   defaultTickets: "https://www.ticketmaster.com.au/illawarra-hawks-tickets/artist/1055493",
 
+  /* The line above the "See ticket options" button in the next home game panel.
+     It quotes a price, so update it if the $19.79 offer changes or ends. */
+  ticketsLine: "From $19.79 seats to courtside. Pick your game, or pick what suits your night.",
+
   links: {
     /* "Buy ticket" link under "Pre-game function" in the next game's key times.
        Our Eventbrite page lists every function for the season. Leave "" to hide the link. */
@@ -39,6 +43,9 @@ window.HAWKS_DATA = {
 
     /* Ticket options under the next game */
     flexi:  "https://am.ticketmaster.com/thehawks/FLeximemberships",
+    /* Our tickets page. The next home game panel shows one "See ticket options" button to it.
+       "" brings back the separate Single game and Flexi panels. */
+    ticketsPage: "https://www.hawks.com.au/pages/tickets",
     /* Season membership: "" hides the Season membership panel and the "Not sure which option
        suits you?" line under the next game. Paste the link back when NBL28 memberships open
        (it was https://am.ticketmaster.com/thehawks/). */

@@ -184,6 +184,7 @@
     var sorted = out.games.slice().sort(function (a, b) { return a._tip - b._tip; });
     if (sorted.some(function (g, i) { return g !== out.games[i]; })) { warn("games are not in date order in data.js; sorting them by tip-off"); out.games = sorted; }
     if (!out.games.length) warn("no valid games in data.js");
+    out.ticketsLine = typeof raw.ticketsLine === "string" ? raw.ticketsLine.trim() : "";
     out.faqLinks = {};
     var FL = raw.faqLinks && typeof raw.faqLinks === "object" ? raw.faqLinks : {};
     Object.keys(FL).forEach(function (k) {
@@ -729,11 +730,15 @@
       ".hkng .hkng__btn--cw:hover{background:var(--w);border-color:var(--w);color:var(--k);}",
       ".hkng .hkng__tix{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;}",
       ".hkng .hkng__tix--two{grid-template-columns:repeat(2,1fr);}",
+      ".hkng .hkng__tix--one{grid-template-columns:1fr;}",
       ".hkng .hkng__opt{display:flex;flex-direction:column;align-items:center;gap:18px;padding:32px 16px;border:2px solid transparent;margin:0;}",
       ".hkng .hkng__opt--r{background:var(--r);}",
       ".hkng .hkng__opt--w{background:var(--w);}",
       ".hkng .hkng__opt--k{background:var(--k);border-color:rgba(255,255,255,0.2);}",
       ".hkng .hkng__oh{font-size:clamp(20px,2.4cqw,24px);line-height:1;margin:0;padding:0;color:var(--w);}",
+      /* One panel: bigger heading; the line is 19px bold because white on red only passes contrast as large text. */
+      ".hkng .hkng__tix--one .hkng__oh{font-size:clamp(28px,4cqw,36px);}",
+      ".hkng .hkng__ol{font-weight:700;font-size:19px;line-height:1.4;color:var(--w);max-width:560px;margin:0;}",
       ".hkng .hkng__opt--w .hkng__oh{color:var(--k);}",
       ".hkng .hkng__opt--k .hkng__oh{color:var(--r);}",
       ".hkng .hkng__opt--r .hkng__btn:focus-visible{outline-color:var(--w);}",
@@ -759,6 +764,20 @@
 
     render: function (el, ctx) {
       var L = ctx.data.links, hide = function (url) { return url ? "" : " hidden"; };
+      function ticketPanels() {
+        /* Season membership: with links.member empty (between seasons), the panel and the
+           membership line underneath are left out, and the other two panels share the row. */
+        return '<div class="hkng__tix' + (L.member ? "" : " hkng__tix--two") + '">' +
+        '<div class="hkng__opt hkng__opt--r"><h3 class="hkng__oh">Single game ticket</h3>' +
+        '<a class="hkng__btn hkng__btn--inv" data-k="single" href="#">Buy tickets</a></div>' +
+        '<div class="hkng__opt hkng__opt--w"><h3 class="hkng__oh">3 &amp; 5 game Flexi pack</h3>' +
+        '<a class="hkng__btn" data-k="flexi"' + ext(L.flexi) + ' aria-label="Pick your games: 3 and 5 game Flexi pack"' + hide(L.flexi) + '>Pick your games</a></div>' +
+        (L.member ? '<div class="hkng__opt hkng__opt--k"><h3 class="hkng__oh">Season membership</h3>' +
+          '<a class="hkng__btn hkng__btn--inv" data-k="member"' + ext(L.member) + ' aria-label="Join now: season membership">Join now</a></div>' : "") +
+        "</div>" +
+        (L.member ? '<p class="hkng__pk"' + hide(L.picker) + '>Not sure which option suits you? <a class="hkng__pick" data-k="picker"' + ext(L.picker) + ">Try our membership picker</a>" +
+          (faqUrl("memberships") ? " or " + faqLink("memberships", "hkng__pick", "compare memberships") : "") + "</p>" : "");
+      }
       el.innerHTML =
         '<section class="hkng" aria-label="Next home game">' +
         '<div class="hkng__inner">' +
@@ -781,18 +800,13 @@
         '<div class="hkng__cw" data-k="cw" hidden><a class="hkng__btn hkng__btn--cw" data-k="cwa" href="#">Court Walk tickets</a>' +
         (faqUrl("courtWalk") ? '<p class="hkng__cwq">' + faqLink("courtWalk", "hkng__tfaq", "What's a Court Walk?") + "</p>" : "") + "</div>" +
         '<div data-k="tix">' +
-        /* Season membership: with links.member empty (between seasons), the panel and the
-           membership line underneath are left out, and the other two panels share the row. */
-        '<div class="hkng__tix' + (L.member ? "" : " hkng__tix--two") + '">' +
-        '<div class="hkng__opt hkng__opt--r"><h3 class="hkng__oh">Single game ticket</h3>' +
-        '<a class="hkng__btn hkng__btn--inv" data-k="single" href="#">Buy tickets</a></div>' +
-        '<div class="hkng__opt hkng__opt--w"><h3 class="hkng__oh">3 &amp; 5 game Flexi pack</h3>' +
-        '<a class="hkng__btn" data-k="flexi"' + ext(L.flexi) + ' aria-label="Pick your games: 3 and 5 game Flexi pack"' + hide(L.flexi) + '>Pick your games</a></div>' +
-        (L.member ? '<div class="hkng__opt hkng__opt--k"><h3 class="hkng__oh">Season membership</h3>' +
-          '<a class="hkng__btn hkng__btn--inv" data-k="member"' + ext(L.member) + ' aria-label="Join now: season membership">Join now</a></div>' : "") +
-        "</div>" +
-        (L.member ? '<p class="hkng__pk"' + hide(L.picker) + '>Not sure which option suits you? <a class="hkng__pick" data-k="picker"' + ext(L.picker) + ">Try our membership picker</a>" +
-          (faqUrl("memberships") ? " or " + faqLink("memberships", "hkng__pick", "compare memberships") : "") + "</p>" : "") +
+        /* One panel to the tickets page (links.ticketsPage). With that link empty, or on the
+           tickets page itself, the separate single game, Flexi and membership panels show instead. */
+        (L.ticketsPage && pageKey(L.ticketsPage) !== pageKey(location.href)
+          ? '<div class="hkng__tix hkng__tix--one"><div class="hkng__opt hkng__opt--r"><h3 class="hkng__oh">Get your tickets</h3>' +
+            (ctx.data.ticketsLine ? '<p class="hkng__ol">' + esc(ctx.data.ticketsLine) + "</p>" : "") +
+            '<a class="hkng__btn hkng__btn--inv" data-k="options"' + ext(L.ticketsPage) + ">See ticket options</a></div></div>"
+          : ticketPanels()) +
         "</div>" +
         '<p class="hkng__tv" data-k="tv" hidden></p>' +
         "</div></section>";
@@ -808,9 +822,11 @@
         k.times.innerHTML = keyTimes(g, "hkng", timeExtras(g, "hkng"));
         k.times.hidden = false;
         k.tix.hidden = !!g.soldOut;
-        var t = U.tickets(g);
-        if (t) { setLink(k.single, t); k.single.hidden = false; } else k.single.hidden = true;
-        k.single.setAttribute("aria-label", "Buy tickets: single game, Hawks v " + g.opp);
+        if (k.single) {
+          var t = U.tickets(g);
+          if (t) { setLink(k.single, t); k.single.hidden = false; } else k.single.hidden = true;
+          k.single.setAttribute("aria-label", "Buy tickets: single game, Hawks v " + g.opp);
+        }
         /* Preview link under the date, only once a preview is set in data.js. */
         var pv = previewFor(g);
         if (pv) { setLink(k.prev, pv); k.prev.textContent = "Read the Hawks v " + g.opp + " preview"; k.pv.hidden = false; }
