@@ -272,6 +272,17 @@ The next game with a live countdown, then the next few home games, and **no tick
 
 At a game's cutoff the **whole block disappears** until the game has finished (2 hours after tip-off), then it comes back showing the next game. The cutoff is **6 hours before tip-off** for a Monday to Friday game, and **12pm on the Friday before** for a Saturday or Sunday game. After the last game's cutoff the block stays hidden. The first 5 games after the next one are listed, and a **Show all remaining games** button reveals the rest (and folds them away again). The cutoffs and that number are in `data.js` under `gameCountdown`. To start with more showing on one page, add `data-count="8"` to the `<div>`.
 
+### Holiday Run (20 Dec to 2 Jan calendar, games and offers)
+
+A 600px wide teal block: a 14-day calendar, the home games with Tickets, Bundle, Court Walk and Game preview buttons, a bundle and Hollywood seats band, and a small strip for the next game after the run. Everything is set in `data.js` under `holidayRun` (copy, bundle link and cut-off, the away game and its offer chip) plus the games list (opponent, tip-off, tickets, preview).
+
+```html
+<div data-hawks="holiday-run"><a href="https://www.hawks.com.au/pages/tickets">Hawks holiday games: tickets and offers</a></div>
+<script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
+```
+
+Always include the script line, even on a page with no other Hawks embed: without it nothing loads and readers only see the plain link. The bundle buttons disappear at the time set in `holidayRun.bundle.hideAt`, a game's Game preview button appears once that game's `preview` link is filled in, and Court Walk buttons go to `links.courtWalkPage` and come off 4 hours before the pre-game function.
+
 ### FAQ (one page only)
 
 This embed is different: it isn't a short snippet. The questions and answers are written into the embed itself as plain HTML, so Google and AI search tools (which often don't run scripts) can read them. `hawks.js` then adds the look, the open and close accordion, search and the topic buttons.
