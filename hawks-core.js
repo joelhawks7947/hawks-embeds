@@ -1386,6 +1386,13 @@
       ".hkt .hkt__btn--sm,.hkt .hkt__btn--sm:link,.hkt .hkt__btn--sm:visited{min-height:44px;padding:10px 18px;font-size:13px;}",
       ".hkt .hkt__link,.hkt .hkt__link:link,.hkt .hkt__link:visited{font-weight:700;font-size:14px;line-height:1.3;color:inherit;text-decoration:underline;text-underline-offset:4px;}",
       ".hkt .hkt__sec{margin:48px 0 0;}",
+      ".hkt .hkt__jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,0.2);}",
+      ".hkt .hkt__jl{font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#FF5A66;}",
+      ".hkt .hkt__jump a,.hkt .hkt__jump a:link,.hkt .hkt__jump a:visited{display:inline-block;padding:6px 0;font-weight:700;font-size:14px;line-height:1.3;color:var(--w);text-decoration:none;border-bottom:2px solid rgba(255,255,255,0.35);transition:border-color 150ms var(--e),color 150ms var(--e);}",
+      ".hkt .hkt__jump a:hover{border-bottom-color:var(--r);color:var(--w);}",
+      ".hkt [data-jump]{scroll-margin-top:96px;}",
+      ".hkt .hkt__flash{animation:hkt-flash 1200ms var(--e);}",
+      "@keyframes hkt-flash{0%{box-shadow:0 0 0 0 rgba(255,0,19,0.7);}100%{box-shadow:0 0 0 14px rgba(255,0,19,0);}}",
       ".hkt .hkt__sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 14px;}",
       ".hkt .hkt__h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,5cqw,38px);line-height:1;letter-spacing:0.005em;color:var(--k);}",
       ".hkt .hkt__sub{font-size:14px;color:var(--mute);}",
@@ -1436,16 +1443,16 @@
       ".hkt .hkt__more{justify-content:flex-start;}",
       ".hkt .hkt__game{padding:18px 12px;}",
       "}",
-      "@media (prefers-reduced-motion:reduce){.hkt .hkt__btn,.hkt .hkt__card a,.hkt .hkt__cg i{transition:none;}.hkt .hkt__btn:active,.hkt .hkt__card a:hover,.hkt .hkt__card a:active,.hkt .hkt__card a:hover .hkt__cg i{transform:none;}}",
+      "@media (prefers-reduced-motion:reduce){.hkt .hkt__btn,.hkt .hkt__card a,.hkt .hkt__cg i{transition:none;}.hkt .hkt__flash{animation:none;}.hkt .hkt__btn:active,.hkt .hkt__card a:hover,.hkt .hkt__card a:active,.hkt .hkt__card a:hover .hkt__cg i{transform:none;}}",
       "@media (prefers-reduced-transparency:reduce){.hkt .hkt__btn--ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:#333;}}",
       "@media (prefers-contrast:more){.hkt .hkt__card a{outline:2px solid var(--k);}}"
     ].join("\n"),
 
     render: function (el, ctx) {
       var L = H.data.links;
-      function card(url, title, desc, go, cls, pre) {
+      function card(url, title, desc, go, cls, pre, jump) {
         if (!url) return "";
-        return '<li class="hkt__card' + (cls ? " " + cls : "") + '"><a' + ext(url) + ">" + (pre || "") +
+        return '<li class="hkt__card' + (cls ? " " + cls : "") + '"' + (jump ? ' data-jump="' + jump + '"' : "") + '><a' + ext(url) + ">" + (pre || "") +
           '<span class="hkt__ct">' + esc(title) + '</span><span class="hkt__cd">' + esc(desc) + '</span><span class="hkt__cg">' + esc(go) + ' <i aria-hidden="true">&rarr;</i></span></a></li>';
       }
       function section(title, sub, cards, cols3) {
@@ -1453,12 +1460,17 @@
         return inner ? '<div class="hkt__sec"><div class="hkt__sh"><h2 class="hkt__h2">' + esc(title) + '</h2><p class="hkt__sub">' + esc(sub) + '</p></div><ul class="hkt__grid' + (cols3 ? " hkt__grid--3" : "") + '">' + inner + "</ul></div>" : "";
       }
       var buy = H.data.defaultTickets, guide = L.gameDayGuide;
+      var jumpLinks = [["hollywood", "Hollywood", L.hollywoodSeats], ["pregame", "Pre-Game", L.preGameFunctionPage], ["courtwalk", "Court Walk", L.courtWalkPage],
+        ["flexi", "Flexi", L.flexiPage], ["groups", "Groups", L.groupForm || L.phone]].map(function (j) {
+        return j[2] ? '<a href="#' + j[0] + '" data-to="' + j[0] + '">' + j[1] + "</a>" : "";
+      }).join("");
       var html =
         '<section class="hkt" aria-labelledby="hkt-title">' +
         '<header class="hkt__hero"><p class="hkt__over">Illawarra Hawks home games</p><h1 class="hkt__h1" id="hkt-title">Get your tickets</h1>' +
         '<p class="hkt__lede">Every way to be at ' + esc(H.data.venue) + ", from $19.79 seats to courtside. Pick your game, or pick what suits your night.</p>" +
         '<div class="hkt__acts">' + (buy ? '<a class="hkt__btn"' + ext(buy) + ">Buy tickets on Ticketmaster</a>" : "") +
-        (guide ? '<a class="hkt__btn hkt__btn--ghost"' + ext(guide) + ">Game Day Guide</a>" : "") + "</div></header>" +
+        (guide ? '<a class="hkt__btn hkt__btn--ghost"' + ext(guide) + ">Game Day Guide</a>" : "") + "</div>" +
+        '<nav class="hkt__jump" aria-label="Jump to a ticket option" hidden><span class="hkt__jl">Jump to</span>' + jumpLinks + "</nav></header>" +
         '<div class="hkt__sec hkt__gsec" hidden><div class="hkt__sh"><h2 class="hkt__h2">Pick your game</h2><p class="hkt__sub hkt__gcount"></p></div><ul class="hkt__games"></ul>' +
         '<button class="hkt__btn hkt__btn--dark hkt__showall" type="button" hidden></button></div>' +
         section("Grab your seats", "Straight to the seats", [
@@ -1466,15 +1478,15 @@
           card(L.generalAdmissionPage, "Family and Mates", "General admission for the family or the whole group of mates. See the details, then book on Ticketmaster.", "See the details")
         ]) +
         section("Upgrade your night", "Closer to the action", [
-          card(L.hollywoodSeats, "Hollywood Seats", "Courtside seats with in-seat service and a membership pack. Book by enquiry.", "Enquire"),
-          card(L.preGameFunctionPage, "VIP Pre-Game Function", "Start your night before tip-off. Book through Eventbrite.", "See the function"),
-          card(L.courtWalkPage, "Court Walk", "Step onto the court at " + H.data.venue + ". Details and tickets.", "Court Walk")
+          card(L.hollywoodSeats, "Hollywood Seats", "Courtside seats with in-seat service and a membership pack. Book by enquiry.", "Enquire", "", "", "hollywood"),
+          card(L.preGameFunctionPage, "VIP Pre-Game Function", "Start your night before tip-off. Book through Eventbrite.", "See the function", "", "", "pregame"),
+          card(L.courtWalkPage, "Court Walk", "Step onto the court at " + H.data.venue + ". Details and tickets.", "Court Walk", "", "", "courtwalk")
         ], true) +
         section("Come all season", "For the regulars", [
-          card(L.flexiPage, "3 or 5 Game Flexi", "Pick the games that suit you with a 3 or 5 game Flexi Membership.", "Explore Flexi"),
+          card(L.flexiPage, "3 or 5 Game Flexi", "Pick the games that suit you with a 3 or 5 game Flexi Membership.", "Explore Flexi", "", "", "flexi"),
           card(L.picker, "Find my membership", "Answer a few quick questions and we'll match you with the membership that suits how you follow the club.", "Start the picker")
         ]) +
-        (L.groupForm || L.phone ? '<div class="hkt__sec"><div class="hkt__group"><div><h2 class="hkt__ct">Bringing a crowd?</h2><p>Group bookings for clubs, schools, workplaces and mates. Send an enquiry and the team will come back to you.</p></div><div class="hkt__gb">' +
+        (L.groupForm || L.phone ? '<div class="hkt__sec" data-jump="groups"><div class="hkt__group"><div><h2 class="hkt__ct">Bringing a crowd?</h2><p>Group bookings for clubs, schools, workplaces and mates. Send an enquiry and the team will come back to you.</p></div><div class="hkt__gb">' +
           (L.groupForm ? '<a class="hkt__btn hkt__btn--dark"' + ext(L.groupForm) + ">Group enquiry</a>" : "") +
           (L.phone ? '<a class="hkt__link" href="' + esc(L.phone) + '">' + esc(L.phone.replace(/^tel:/, "").replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3")) + "</a>" : "") + "</div></div></div>" : "") +
         '<footer class="hkt__foot"><span>Questions about game day?</span>' +
@@ -1482,6 +1494,21 @@
       el.innerHTML = html;
       var root = el.firstChild, gsec = root.querySelector(".hkt__gsec"), list = root.querySelector(".hkt__games"),
           count = root.querySelector(".hkt__gcount"), showAll = root.querySelector(".hkt__showall"), key = null, expanded = false;
+
+      var jump = root.querySelector(".hkt__jump");
+      jump.hidden = !jump.querySelector("a");
+      jump.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a[data-to]") : null;
+        if (!a) return;
+        var t = root.querySelector('[data-jump="' + a.getAttribute("data-to") + '"]');
+        if (!t) return;
+        e.preventDefault();
+        var calm = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        t.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+        var link = t.querySelector("a") || t;
+        try { link.focus({ preventScroll: true }); } catch (x) { link.focus(); }
+        t.classList.remove("hkt__flash"); void t.offsetWidth; t.classList.add("hkt__flash");
+      });
 
       function row(g, first, now) {
         var t = U.tickets(g), cw = courtWalkFor(g, now), fn = g.functionTickets || L.functionTickets, pv = previewFor(g);
