@@ -67,9 +67,10 @@ test("a game missing from the games list is skipped with a warning, and no holid
 
 test("a Game preview button appears on a game once its preview link is in data.js", async ({ page }) => {
   const PREV = "https://www.hawks.com.au/news/game-preview-hawks-vs-melbourne-united-rd13-nbl27";
+  await useData(page, (d) => { d.games.forEach((g) => { g.preview = ""; }); });
   await open(page, "2026-12-17T12:00");
   await expect(page.locator(HR + " .hhr-b--prev")).toHaveCount(0);
-  await useData(page, (d) => { d.games.find((g) => g.date === "2026-12-20").preview = PREV; });
+  await useData(page, (d) => { d.games.forEach((g) => { g.preview = g.date === "2026-12-20" ? PREV : ""; }); });
   await open(page, "2026-12-17T12:00");
   await expect(page.locator(HR + " .hhr-b--prev")).toHaveCount(1);
   await expect(page.locator(HR + " .hhr-b--prev")).toHaveAttribute("href", PREV);
