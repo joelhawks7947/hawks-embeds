@@ -156,17 +156,21 @@ window.HAWKS_DATA = {
                    preview:"" and its Game preview button appears), so you only add:
                    short: opponent shown in the calendar tile; note / note2: lines under the
                    time (note2 is the lighter one); bundle:true if the game is in the bundle;
-                   bundleNote: line shown only while the bundle is on sale; nye:true for yellow.
+                   bundleNote: line shown only while the bundle is on sale; nye:true for yellow;
+                   recap: the game recap article and result:"win": once the game has finished, a big
+                   green tick overlays the game (calendar tile and list) and links to the recap, and the
+                   list row shows a Game recap button. Without result:"win" there is no tick, only the
+                   recap button. The away game takes the same two fields.
      next:         the line above the small "next game" strip (kept date-neutral, it shows for weeks) at the bottom; that game is the
                    first home game after the calendar ends, found automatically. */
   holidayRun: {
     start: "2026-12-20", days: 14,
     kicker: "Illawarra Hawks · The Holiday Run", title: "5 games. 14 days.",
     bundle: {url: "https://www.ticketmaster.com.au/202627-hungry-jacks-nbl-season-hawks-wollongong-20-12-2026/event/13006579E6B2DB34", hideAt: "2026-12-20T15:00"},
-    away: {date: "2026-12-25", tip: "19:30", short: "@ Kings", opp: "Sydney Kings", cta: "10% off", url: "https://premier.ticketek.com.au/shows/show.aspx?sh=KINGSI27&ep=KINGS10ONE"},
+    away: {date: "2026-12-25", tip: "19:30", short: "@ Kings", opp: "Sydney Kings", result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-sydney-kings-rd14-nbl27", cta: "10% off", url: "https://premier.ticketek.com.au/shows/show.aspx?sh=KINGSI27&ep=KINGS10ONE"},
     games: [
-      {date: "2026-12-20", short: "United", bundle: true, note: "Bonus: free Women's A-League ticket next door", note2: "Check Friday's email from the Hawks for your link to redeem it."},
-      {date: "2026-12-27", short: "Breakers", bundle: true, bundleNote: "Bundle game · Pairs with 20 Dec"},
+      {date: "2026-12-20", short: "United", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-melbourne-united-rd13-nbl27", note: "Bonus: free Women's A-League ticket next door", note2: "Check Friday's email from the Hawks for your link to redeem it."},
+      {date: "2026-12-27", short: "Breakers", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-new-zealand-breakers-rd14-nbl27", bundleNote: "Bundle game · Pairs with 20 Dec"},
       {date: "2026-12-31", short: "Phoenix", nye: true, note: "NYE · Early start, big night after"},
       {date: "2027-01-02", short: "Taipans", note: "The first game of 2027"}
     ],

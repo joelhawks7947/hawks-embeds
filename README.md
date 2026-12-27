@@ -290,7 +290,7 @@ A 600px wide teal block: a 14-day calendar, the home games with Tickets, Bundle,
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
-Always include the script line, even on a page with no other Hawks embed: without it nothing loads and readers only see the plain link. The bundle buttons disappear at the time set in `holidayRun.bundle.hideAt`, a game's Game preview button appears once that game's `preview` link is filled in, and Court Walk buttons go to `links.courtWalkPage` and come off 4 hours before the pre-game function.
+Always include the script line, even on a page with no other Hawks embed: without it nothing loads and readers only see the plain link. It is up to 870px wide on a desktop. When a game has finished and `data.js` has its `recap` link with `result:"win"` (on the `holidayRun` game, or the away game), a big green tick overlays it and links to the game recap, and the game row shows a Game recap button. The bundle buttons disappear at the time set in `holidayRun.bundle.hideAt`, a game's Game preview button appears once that game's `preview` link is filled in, and Court Walk buttons go to `links.courtWalkPage` and come off 4 hours before the pre-game function.
 
 ### FAQ (one page only)
 

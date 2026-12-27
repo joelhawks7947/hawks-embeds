@@ -82,3 +82,27 @@ test("every Court Walk button goes to the Court Walk landing page, still only on
   expect(hrefs).toEqual(Array(3).fill("https://www.hawks.com.au/pages/court-walk"));
   await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-27"] .hhr-b--cw')).toHaveCount(0);
 });
+
+test("finished games with a recap get a big green tick linking to it, from the final whistle", async ({ page }) => {
+  const R20 = "https://www.hawks.com.au/news/game-recap-hawks-vs-melbourne-united-rd13-nbl27";
+  const R25 = "https://www.hawks.com.au/news/game-recap-hawks-sydney-kings-rd14-nbl27";
+  const R27 = "https://www.hawks.com.au/news/game-recap-hawks-vs-new-zealand-breakers-rd14-nbl27";
+  await open(page, "2026-12-20T16:59");
+  await expect(page.locator(HR + " .hhr-tick:visible")).toHaveCount(0);
+  await open(page, "2026-12-20T17:00");
+  await expect(page.locator(HR + " .hhr-tick:visible")).toHaveCount(2);
+  await open(page, "2026-12-28T10:00");
+  const hrefs = await page.locator(HR + " .hhr-tick:visible").evaluateAll((e) => e.map((x) => x.getAttribute("href")));
+  expect(hrefs.sort()).toEqual([R20, R20, R25, R27, R27].sort());
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-20"] .hhr-b--rec')).toHaveAttribute("href", R20);
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-27"] .hhr-b--tix')).toBeHidden();
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-31"] .hhr-b--tix')).toBeVisible();
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-31"] .hhr-tick')).toBeHidden();
+});
+
+test("the block is 870px wide on a desktop and fits a phone", async ({ page }) => {
+  await open(page, "2026-12-17T12:00");
+  expect(Math.round((await page.locator(HR).boundingBox()).width)).toBe(870);
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
