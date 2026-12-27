@@ -107,3 +107,11 @@ test("the block is 870px wide on a desktop and fits a phone", async ({ page }) =
   await page.setViewportSize({ width: 390, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("a finished game drops its extra notes (A-League bonus and so on)", async ({ page }) => {
+  await open(page, "2026-12-20T14:00");
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-20"] .hhr-gnote').first()).toBeVisible();
+  await open(page, "2026-12-28T10:00");
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-20"] .hhr-gnote:visible')).toHaveCount(0);
+  await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-31"] .hhr-gnote:visible')).toHaveCount(1);
+});

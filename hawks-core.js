@@ -3415,6 +3415,7 @@
       ".hhr-game.is-past{opacity:.6}",
       ".hhr-game.is-past.has-win{opacity:1}",
       ".hhr-game.is-past .hhr-b:not(.hhr-b--rec){display:none}",
+      ".hhr-game.is-past .hhr-gnote{display:none}",
       ".hhr-game.is-past:not(.has-recap) .hhr-gbtns{display:none}",
       ".hhr-b--rec{background:#0b7a35;color:var(--white)}",
       ".hhr-b--rec:hover{background:var(--black)}",
