@@ -3541,6 +3541,276 @@
     }
   };
 
+  /* ---------------- ladder-climb (.hklc) ----------------
+     Animated ladder race, round by round. Season data in ladder.js, loaded only on pages with this
+     embed. The "Next up" panel follows the shared games list, so it rolls over by itself. */
+  var LADDER_TEAMS = { SYD: "Sydney", MEL: "Melbourne", TAS: "Tasmania", CNS: "Cairns", ADL: "Adelaide", PER: "Perth", ILL: "Hawks", BNE: "Brisbane", SEM: "S.E. Melbourne", NZB: "New Zealand" };
+  function checkLadder(raw) {
+    function txt(v) { return typeof v === "string" ? v.trim() : ""; }
+    var out = { heading: txt(raw.heading), marks: [], logos: {}, rounds: [] }, wins = 0, losses = 0;
+    var list = Array.isArray(raw.rounds) ? raw.rounds : [];
+    /* A broken round ends the animation at the round before it, so rounds are never renumbered. */
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i] || {}, who = "ladder.js round " + (i + 1), teams = {}, cells = txt(r.ladder).split(/\s+/), ok = cells.length === 10;
+      cells.forEach(function (c, pos) {
+        var m = /^([A-Z]{3})(\d{1,2})$/.exec(c);
+        if (!m || !own(LADDER_TEAMS, m[1]) || teams[m[1]]) ok = false; else teams[m[1]] = { r: pos, w: +m[2] };
+      });
+      if (!ok || !/^[WL]+$/.test(txt(r.results)) || !txt(r.title)) {
+        warn(who + " and later rounds left out: needs a ladder of ten different teams like SYD13, results like WL, and a title");
+        break;
+      }
+      r.results.trim().split("").forEach(function (c) { if (c === "W") wins++; else losses++; });
+      if (teams.ILL.w !== wins) warn(who + ": the ladder says " + teams.ILL.w + " Hawks wins but the results add up to " + wins);
+      var h = r.highlight, hit = null;
+      if (h) { if (own(LADDER_TEAMS, h.team) && txt(h.text)) hit = { team: h.team, text: txt(h.text), flash: h.flash === true }; else warn(who + " highlight ignored: needs a team code and text"); }
+      out.rounds.push({ teams: teams, results: r.results.trim(), record: wins + "-" + losses, wins: wins, losses: losses, title: txt(r.title), line: txt(r.line),
+        seconds: typeof r.seconds === "number" && r.seconds >= 1 && r.seconds <= 20 ? r.seconds : 3, hit: hit });
+    }
+    var n = out.rounds.length;
+    if (!n) { fail("ladder.js has no valid rounds"); return null; }
+    (Array.isArray(raw.marks) ? raw.marks : []).forEach(function (m, i) {
+      var label = m && txt(m.label), from, to, side = "";
+      if (label && Number.isInteger(m.at) && m.at >= 1 && m.at <= n) {
+        /* A label pointing right needs a few rounds of room; near the end it points left instead. */
+        side = m.side === "after" && m.at + 3 <= n ? "after" : "before";
+        from = side === "after" ? m.at : Math.max(1, m.at - 4);
+        to = side === "after" ? m.at + 3 : m.at;
+      } else if (label && Number.isInteger(m.from) && Number.isInteger(m.to) && m.from >= 1 && m.from <= m.to && m.to <= n) { from = m.from; to = m.to; }
+      else { warn("ladder.js mark " + (i + 1) + " skipped: needs a label and rounds that exist"); return; }
+      out.marks.push({ label: label, from: from, to: to, side: side });
+    });
+    Object.keys(LADDER_TEAMS).forEach(function (k) {
+      var u = raw.logos && raw.logos[k];
+      if (u) { if (okUrl(u)) out.logos[k] = u; else warn("ladder.js logos." + k + " ignored: not an https:// link"); }
+    });
+    return out;
+  }
+
+  M["ladder-climb"] = {
+    extra: { file: "ladder.js", global: "HAWKS_LADDER", validate: checkLadder },
+    css: [
+      ".hklc{--r:#FF0013;--w:#FFF;--g1:#2B2B2B;--mute:#B0B0B0;box-sizing:border-box;display:block;container-type:inline-size;background:#000;color:var(--w);margin:0;padding:0;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;text-align:left;color-scheme:dark;-webkit-font-smoothing:antialiased;}",
+      ".hklc *,.hklc *::before,.hklc *::after{box-sizing:border-box;min-width:0;}",
+      ".hklc[hidden],.hklc [hidden]{display:none !important;}",
+      ".hklc .hklc__in{max-width:1040px;margin:0 auto;padding:28px 16px 32px;}",
+      ".hklc .hklc__head,.hklc .hklc__rec,.hklc .hklc__capt,.hklc .hklc__rdn,.hklc .hklc__nxb{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;}",
+      ".hklc .hklc__head{margin:0;padding:0;font-size:clamp(34px,8.2cqw,64px);line-height:0.95;letter-spacing:-0.005em;color:var(--w);text-wrap:balance;}",
+      ".hklc .hklc__top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;margin:18px 0 12px;min-height:112px;}",
+      ".hklc .hklc__rec{font-size:clamp(60px,15cqw,112px);line-height:1;color:var(--r);font-variant-numeric:tabular-nums;min-width:1.95em;}",
+      ".hklc .hklc__cap{transition:opacity 160ms;}",
+      ".hklc .hklc__capt{display:block;margin:0;font-size:clamp(20px,3.6cqw,30px);line-height:1.15;color:var(--w);}",
+      ".hklc .hklc__capl{margin:4px 0 0;font-size:clamp(14px,2.1cqw,17px);line-height:1.4;color:#E4E4E4;}",
+      ".hklc .hklc__stage{position:relative;--rh:37px;--tile:33px;height:calc(var(--rh) * 10);overflow:hidden;}",
+      ".hklc .hklc__rk{position:absolute;left:0;width:20px;height:var(--rh);line-height:var(--rh);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;}",
+      ".hklc .hklc__six{position:absolute;left:0;right:0;top:calc(var(--rh) * 6);border-top:1px dashed #777;}",
+      ".hklc .hklc__sixl{position:absolute;right:0;bottom:2px;font-size:12px;line-height:1.2;color:var(--mute);}",
+      ".hklc .hklc__t{position:absolute;left:26px;right:0;top:0;height:var(--rh);will-change:transform;}",
+      ".hklc .hklc__t>*{position:absolute;top:calc((var(--rh) - var(--tile)) / 2);height:var(--tile);}",
+      ".hklc .hklc__bar{left:0;width:100%;background:var(--g1);transform-origin:0 50%;transition:background-color 250ms;}",
+      ".hklc .hklc__tile{left:0;width:var(--tile);background:#585858;color:var(--w);font-weight:700;font-size:13px;line-height:var(--tile);text-align:center;letter-spacing:-0.02em;transition:background-color 250ms,color 250ms;}",
+      ".hklc .hklc__tile img{display:block;width:100%;height:100%;object-fit:contain;margin:0;}",
+      ".hklc .hklc__val{left:0;line-height:var(--tile);white-space:nowrap;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;}",
+      ".hklc .hklc__name{display:none;font-weight:400;font-size:15px;color:#D0D0D0;margin-left:8px;}",
+      ".hklc .hklc__msg{left:10px;line-height:var(--tile);white-space:nowrap;font-weight:700;font-size:14px;color:#000;opacity:0;transition:opacity 200ms;}",
+      ".hklc .hklc__t--us{z-index:3;}",
+      ".hklc .hklc__t--us .hklc__bar,.hklc .hklc__t--us .hklc__tile{background:var(--r);}",
+      ".hklc .hklc__t--hit{z-index:2;}",
+      ".hklc .hklc__t--hit .hklc__bar,.hklc .hklc__t--hit .hklc__tile{background:var(--w);color:#000;}",
+      ".hklc .hklc__t--hit .hklc__msg{opacity:1;}",
+      ".hklc .hklc__rd{position:absolute;right:0;bottom:2px;text-align:right;line-height:1;pointer-events:none;}",
+      ".hklc .hklc__rdl{font-size:14px;line-height:1;color:var(--mute);margin-right:4px;}",
+      ".hklc .hklc__rdn{font-size:clamp(46px,9cqw,76px);line-height:1;font-variant-numeric:tabular-nums;}",
+      ".hklc .hklc__key{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mute);}",
+      ".hklc .hklc__ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px;}",
+      ".hklc .hklc__tl{position:relative;display:grid;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;}",
+      ".hklc .hklc__tl:focus-visible,.hklc .hklc__btn:focus-visible,.hklc .hklc__go:focus-visible{outline:2px solid var(--w);outline-offset:2px;}",
+      ".hklc .hklc__mk{grid-row:1;display:flex;justify-content:center;align-items:flex-end;font-size:12px;line-height:1.25;color:var(--w);padding:0 0 3px;white-space:nowrap;border-bottom:2px solid var(--w);margin:0 2px;}",
+      ".hklc .hklc__mk--before,.hklc .hklc__mk--after{grid-row:2;border:0;margin:3px 0 4px;padding:0 5px;font-weight:700;}",
+      ".hklc .hklc__mk--before{justify-content:flex-end;border-right:2px solid var(--r);}",
+      ".hklc .hklc__mk--after{justify-content:flex-start;border-left:2px solid var(--r);margin-left:3px;}",
+      ".hklc .hklc__col{grid-row:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;padding:5px 3px 0;height:78px;text-align:center;font-size:13px;line-height:1.5;color:var(--mute);position:relative;opacity:0.42;transition:opacity 200ms;}",
+      ".hklc .hklc__col--on{opacity:1;}",
+      ".hklc .hklc__col--now{color:var(--w);font-weight:700;}",
+      ".hklc .hklc__sq{display:block;height:18px;border:2px solid #9A9A9A;}",
+      ".hklc .hklc__sq--w{background:var(--r);border-color:var(--r);}",
+      ".hklc .hklc__ph{position:absolute;left:0;bottom:0;height:78px;background:#333;will-change:transform;}",
+      /* A long season on a phone: tighter columns, and only every second round is numbered. */
+      "@container (max-width:639px){",
+      ".hklc .hklc__tl--long .hklc__col{padding-inline:1px;font-size:11px;}",
+      ".hklc .hklc__tl--long .hklc__col:nth-of-type(odd):not(.hklc__col--now) .hklc__num{visibility:hidden;}",
+      "}",
+      ".hklc .hklc__row{display:flex;align-items:center;gap:14px;}",
+      ".hklc .hklc__hint{margin:0;font-size:13px;line-height:1.4;color:var(--mute);}",
+      ".hklc .hklc__btn{appearance:none;border:0;border-radius:0;background:var(--w);color:#000;font-family:'Poppins',Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;line-height:1;height:48px;min-width:112px;margin:0;padding:0 20px;cursor:pointer;touch-action:manipulation;flex:none;}",
+      ".hklc .hklc__btn:active,.hklc .hklc__go:active{transform:scale(0.98);}",
+      ".hklc .hklc__nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:28px 0 0;padding:20px;background:var(--r);color:#000;}",
+      ".hklc .hklc__nxb{margin:0;font-size:26px;line-height:1.15;color:#000;}",
+      ".hklc .hklc__nxp{margin:4px 0 0;font-size:16px;line-height:1.5;font-weight:700;color:#000;}",
+      ".hklc .hklc__go,.hklc .hklc__go:link,.hklc .hklc__go:visited{display:inline-block;background:#000;color:var(--w);font-weight:700;font-size:16px;line-height:48px;padding:0 24px;text-decoration:none;}",
+      ".hklc .hklc__go:hover{background:var(--w);color:#000;text-decoration:none;}",
+      ".hklc .hklc__sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);}",
+      "@container (min-width:640px){",
+      ".hklc .hklc__in{padding:40px 28px;}",
+      ".hklc .hklc__stage{--rh:46px;--tile:40px;}",
+      ".hklc .hklc__tile{font-size:15px;}",
+      ".hklc .hklc__name{display:inline;}",
+      ".hklc .hklc__val{font-size:18px;}",
+      ".hklc .hklc__msg{font-size:16px;left:14px;}",
+      ".hklc .hklc__rk{font-size:16px;}",
+      ".hklc .hklc__sixl{font-size:13px;}",
+      ".hklc .hklc__mk{font-size:14px;}",
+      ".hklc .hklc__col{font-size:15px;padding-inline:4px;}",
+      ".hklc .hklc__top{gap:0 28px;margin:20px 0 16px;}",
+      ".hklc .hklc__key,.hklc .hklc__hint{font-size:14px;}",
+      "}",
+      "@media (prefers-reduced-motion:reduce){.hklc *{transition:none !important;}}"
+    ].join("\n"),
+
+    render: function (el, ctx) {
+      var S = ctx.extra, R = S.rounds, N = R.length, headId = uid("ladder-h");
+      var maxWins = 1;
+      R.forEach(function (r) { Object.keys(r.teams).forEach(function (k) { maxWins = Math.max(maxWins, r.teams[k].w); }); });
+      el.innerHTML =
+        '<section class="hklc" aria-labelledby="' + headId + '"><div class="hklc__in">' +
+        '<h2 class="hklc__head" id="' + headId + '">' + esc(S.heading || "Our climb up the ladder") + "</h2>" +
+        '<div class="hklc__top"><div class="hklc__rec"></div><div class="hklc__cap"><p class="hklc__capt"></p><p class="hklc__capl"></p></div></div>' +
+        '<div class="hklc__stage" aria-hidden="true"><div class="hklc__six"><span class="hklc__sixl">Top six</span></div><div class="hklc__rd"><span class="hklc__rdl">Round</span><span class="hklc__rdn"></span></div></div>' +
+        '<p class="hklc__key">Further right means more wins. Higher up means a better ladder spot.</p>' +
+        '<div class="hklc__ctl"><div class="hklc__tl' + (N > 17 ? " hklc__tl--long" : "") + '" role="slider" tabindex="0" aria-label="Round" aria-valuemin="1" aria-valuemax="' + N + '" style="grid-template-columns:repeat(' + N + ',minmax(0,1fr))">' +
+        '<div class="hklc__ph" style="width:calc(100% / ' + N + ')"></div>' +
+        S.marks.map(function (m) { return '<div class="hklc__mk' + (m.side ? " hklc__mk--" + m.side : "") + '" style="grid-column:' + m.from + "/" + (m.to + 1) + '">' + esc(m.label) + "</div>"; }).join("") +
+        R.map(function (r, i) {
+          return '<div class="hklc__col" style="grid-column:' + (i + 1) + '">' + r.results.split("").map(function (c) { return '<span class="hklc__sq' + (c === "W" ? " hklc__sq--w" : "") + '"></span>'; }).join("") + '<span class="hklc__num">' + (i + 1) + "</span></div>";
+        }).join("") +
+        '</div><div class="hklc__row"><button type="button" class="hklc__btn">Play</button><p class="hklc__hint">Drag through the rounds. A red block is a win, an outline is a loss.</p></div></div>' +
+        '<div class="hklc__nx" hidden><div><p class="hklc__nxb"></p><p class="hklc__nxp"></p></div><a class="hklc__go">Get tickets</a></div>' +
+        '<ol class="hklc__sr">' + R.map(function (r, i) { return "<li>Round " + (i + 1) + ": " + r.record + ", position " + (r.teams.ILL.r + 1) + ". " + esc(r.title) + ". " + esc(r.line) + "</li>"; }).join("") + "</ol>" +
+        "</div></section>";
+
+      var root = el.firstChild, q = function (c) { return root.querySelector(c); };
+      var st = q(".hklc__stage"), tl = q(".hklc__tl"), btn = q(".hklc__btn"), cap = q(".hklc__cap"), ph = q(".hklc__ph");
+      var calm = W.matchMedia("(prefers-reduced-motion:reduce)"), cols = [].slice.call(root.querySelectorAll(".hklc__col"));
+      var T = Object.keys(LADDER_TEAMS).map(function (k) {
+        var e = D.createElement("div");
+        e.className = "hklc__t" + (k === "ILL" ? " hklc__t--us" : "");
+        e.innerHTML = '<div class="hklc__bar"></div><div class="hklc__msg"></div><div class="hklc__tile">' + (S.logos[k] ? '<img src="' + esc(S.logos[k]) + '" alt="" width="40" height="40">' : k) +
+          '</div><div class="hklc__val"><span class="hklc__wins"></span><span class="hklc__name">' + LADDER_TEAMS[k] + "</span></div>";
+        st.appendChild(e);
+        var c = e.children;
+        return { k: k, e: e, bar: c[0], msg: c[1], tile: c[2], val: c[3], n: c[3].firstChild, x: 0, y: 0, vx: 0, vy: 0 };
+      });
+      for (var i = 0; i < 10; i++) { var d = D.createElement("div"); d.className = "hklc__rk"; d.style.top = "calc(var(--rh) * " + i + ")"; d.textContent = i + 1; st.appendChild(d); }
+
+      var goal = 1, shown = 0, playing = false, timer = 0, raf = 0, last = 0, drag = false, Wd = 0, RH = 0, TL = 0, span = 0, P = 1, vp = 0, capT = 0;
+      function at(k, p) {
+        var a = Math.min(N - 1, Math.floor(p) - 1), b = Math.min(N - 1, a + 1), t = p - 1 - a, x = R[a].teams[k], y = R[b].teams[k];
+        return [x.w + (y.w - x.w) * t, x.r + (y.r - x.r) * t];
+      }
+      function size() {
+        var c = st.clientWidth;
+        if (!c) return;
+        RH = st.clientHeight / 10; TL = T[0].tile.offsetWidth; Wd = c - 26; span = Wd - TL - (c > 580 ? 150 : 34); kick();
+      }
+      /* Critically damped spring: always starts from the live value, so it can be interrupted. */
+      function spring(x, v, to, o, dt) { var dd = x - to, k = v + o * dd, e = Math.exp(-o * dt); return [to + (dd + k * dt) * e, (v - o * k * dt) * e]; }
+      function frame(now) {
+        var dt = Math.min(0.033, (now - last) / 1000 || 0.016), busy = false, snap = calm.matches, o = drag ? 26 : 8.5;
+        last = now;
+        T.forEach(function (t) {
+          var to = at(t.k, goal), s;
+          if (snap) { t.x = to[0]; t.y = to[1]; }
+          else { s = spring(t.x, t.vx, to[0], o, dt); t.x = s[0]; t.vx = s[1]; s = spring(t.y, t.vy, to[1], o, dt); t.y = s[0]; t.vy = s[1]; }
+          if (Math.abs(t.x - to[0]) + Math.abs(t.y - to[1]) + Math.abs(t.vx) + Math.abs(t.vy) > 0.004) busy = true; else { t.x = to[0]; t.y = to[1]; }
+          if (Wd <= 0) return;
+          var px = t.x / maxWins * span;
+          t.e.style.transform = "translate3d(0," + t.y * RH + "px,0)";
+          t.bar.style.transform = "scaleX(" + (px + 1) / Wd + ")";
+          t.tile.style.transform = "translate3d(" + px + "px,0,0)";
+          t.val.style.transform = "translate3d(" + (px + TL + 8) + "px,0,0)";
+          var n = Math.round(t.x);
+          if (t.s !== n) t.n.textContent = t.s = n;
+        });
+        if (snap) P = goal; else { var s = spring(P, vp, goal, drag ? 40 : 12, dt); P = s[0]; vp = s[1]; }
+        if (Math.abs(P - goal) + Math.abs(vp) > 0.002) busy = true;
+        ph.style.transform = "translate3d(" + (P - 1) * 100 + "%,0,0)";
+        raf = busy ? requestAnimationFrame(frame) : 0;
+      }
+      function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+      function mark(k, text) { T.forEach(function (t) { var on = t.k === k; t.e.classList.toggle("hklc__t--hit", on); if (on) t.msg.textContent = text; }); }
+      function show(r) {
+        if (shown === r) return;
+        shown = r;
+        var x = R[r - 1];
+        q(".hklc__rec").textContent = x.record; q(".hklc__rdn").textContent = r;
+        cols.forEach(function (c, i) { c.classList.toggle("hklc__col--on", i < r); c.classList.toggle("hklc__col--now", i === r - 1); });
+        tl.setAttribute("aria-valuenow", r);
+        tl.setAttribute("aria-valuetext", "Round " + r + ", " + x.wins + " wins, " + x.losses + " losses, ladder position " + (x.teams.ILL.r + 1) + ". " + x.title);
+        clearTimeout(capT); cap.style.opacity = 0;
+        capT = setTimeout(function () { q(".hklc__capt").textContent = x.title; q(".hklc__capl").textContent = x.line; cap.style.opacity = 1; }, calm.matches ? 0 : 120);
+        if (x.hit) mark(x.hit.team, x.hit.text); else mark();
+      }
+      function go(r) { goal = r; show(r); kick(); }
+      function label() { btn.textContent = playing ? "Pause" : goal >= N ? "Replay" : "Play"; }
+      function stop() { playing = false; clearTimeout(timer); label(); }
+      function step(r) {
+        go(r);
+        if (r >= N) { playing = false; label(); return; }
+        timer = setTimeout(function () {
+          var h = R[r].hit;
+          if (h && h.flash) { mark(h.team, "No. 1"); timer = setTimeout(function () { step(r + 1); }, 1000); }
+          else step(r + 1);
+        }, R[r - 1].seconds * 1000);
+      }
+      function play() { clearTimeout(timer); playing = true; step(goal >= N ? 1 : Math.round(goal)); label(); }
+      btn.addEventListener("click", function () { if (playing) stop(); else play(); });
+      function pos(e) { var b = tl.getBoundingClientRect(); return Math.max(1, Math.min(N, (e.clientX - b.left) / b.width * N + 0.5)); }
+      function scrub(e) { goal = pos(e); show(Math.round(goal)); kick(); }
+      tl.addEventListener("pointerdown", function (e) { if (e.button) return; drag = true; tl.setPointerCapture(e.pointerId); stop(); scrub(e); });
+      tl.addEventListener("pointermove", function (e) { if (drag) scrub(e); });
+      function drop() { if (drag) { drag = false; go(Math.round(goal)); label(); } }
+      tl.addEventListener("pointerup", drop);
+      tl.addEventListener("pointercancel", drop);
+      tl.addEventListener("keydown", function (e) {
+        var step1 = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        var r = e.key === "Home" ? 1 : e.key === "End" ? N : step1 ? Math.max(1, Math.min(N, Math.round(goal) + step1)) : 0;
+        if (r) { e.preventDefault(); stop(); go(r); label(); }
+      });
+
+      var still = calm.matches;
+      goal = still ? N : 1; P = goal;
+      T.forEach(function (t) { var p = at(t.k, goal); t.x = p[0]; t.y = p[1]; });
+      show(goal); label();
+      new ResizeObserver(size).observe(st);
+      if (!still) {
+        var seen = new IntersectionObserver(function (a) {
+          if (a.some(function (x) { return x.isIntersecting; })) { seen.disconnect(); if (!playing && goal === 1) play(); }
+        }, { threshold: 0.5 });
+        seen.observe(st);
+      }
+
+      var nx = q(".hklc__nx"), nxb = q(".hklc__nxb"), nxp = q(".hklc__nxp"), a = q(".hklc__go"), was = "";
+      return {
+        /* Next up: the next home game in data.js. Says "Next home game" if an away game comes first. */
+        update: function (s) {
+          var g = s.game;
+          if (!g) { nx.hidden = true; return; }
+          var live = s.phase === "live";
+          var awayFirst = ctx.data.mvpVote.windows.some(function (w) { return w._open > s.now && w._open < g._tip; });
+          var head = (live ? "Game on: Hawks v " : (awayFirst ? "Next home game: " : "Next up: ")) + g.opp;
+          var url = live || g.soldOut ? "" : U.tickets(g);
+          var line = U.longDate(g.date) + ", " + U.time(g.tip) + " " + tzName(g) + ", " + ctx.data.venue + (g.soldOut && !live ? ". Sold out." : "");
+          var key = head + "|" + line + "|" + url;
+          if (key === was) return;
+          was = key;
+          nxb.textContent = head; nxp.textContent = line; a.hidden = !url;
+          if (url) { setLink(a, url); a.setAttribute("aria-label", "Get tickets: Hawks v " + g.opp); }
+          nx.hidden = false;
+        }
+      };
+    }
+  };
+
   /* MODULES:END */
 
   /* ---------------- Load data.js (and module data files) ---------------- */

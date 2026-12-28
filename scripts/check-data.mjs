@@ -47,4 +47,17 @@ if (problems.length || !top) {
   console.error("top10.js problems:\n" + (problems.length ? problems.join("\n") : "no valid categories"));
   process.exit(1);
 }
-console.log(`Data check passed: ${d.games.length} games, ${Object.keys(d.links).length} links, ${top.categories.length} Top 10 categories.`);
+// ladder.js, checked with the ladder climb module's own validation.
+const l = {};
+try {
+  vm.runInNewContext(readFileSync(ROOT + "ladder.js", "utf8"), { window: l }, { filename: "ladder.js" });
+} catch (e) {
+  console.error("ladder.js has a syntax error: " + e.message);
+  process.exit(1);
+}
+const ladder = win.__hawksEmbeds.modules["ladder-climb"].extra.validate(l.HAWKS_LADDER || {});
+if (problems.length || !ladder) {
+  console.error("ladder.js problems:\n" + (problems.length ? problems.join("\n") : "no valid rounds"));
+  process.exit(1);
+}
+console.log(`Data check passed: ${d.games.length} games, ${Object.keys(d.links).length} links, ${top.categories.length} Top 10 categories, ${ladder.rounds.length} ladder rounds.`);

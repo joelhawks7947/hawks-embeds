@@ -109,6 +109,15 @@ Shows the next camp from `data.js`, with a Register button. After the last camp 
 <script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
 ```
 
+### Ladder climb (animated ladder race)
+
+```html
+<div data-hawks="ladder-climb"><a href="https://www.hawks.com.au/pages/gameday">Next home game and tickets</a></div>
+<script src="https://cdn.jsdelivr.net/gh/joelhawks7947/hawks-embeds@main/hawks.js" defer></script>
+```
+
+Plays round by round when it scrolls into view. The rounds, captions and heading are in **[`ladder.js`](ladder.js)**. The "Next up" box follows the games list in `data.js` by itself.
+
 ### Hawks in Business events
 
 ```html
@@ -446,6 +455,10 @@ The `mvpVote` section lists every game of the season, home and away, one line ea
 - If a game moves, change its date or time here **and**, for a home game, in the `games` list too.
 - `image` is the square vote graphic.
 
+### Ladder climb: adding a round
+
+In **[`ladder.js`](ladder.js)**, copy the last round, paste it underneath and change it. The steps are at the top of the file. Change `heading` when the story moves on (for example if the streak ends). A round with a mistake in it is left out, along with any after it, and the earlier rounds still show.
+
 ### Hawks in Business events
 
 Each event is one line in the `hawksInBusiness` section:
@@ -618,6 +631,7 @@ npm test
 | `hawks-core.js` | All the embed code. Loads `data.js` from GitHub Pages (jsDelivr if Pages fails), checks it, renders every `data-hawks` placeholder. **Don't rename: the loader depends on it.** |
 | `data.js` | Season data and every link |
 | `top10.js` | Top 10 single-game feats (loaded only by the Top 10 embed) |
+| `ladder.js` | Rounds for the ladder climb (loaded only by that embed) |
 | `faq/` | The FAQ embed to paste (`faq-embed.html`) and the same content as data (`faq.json`). Built from the FAQ tracker by `npm run faq`; don't edit by hand |
 | `test/` | Local test pages |
 | `tests/` | Automated browser tests (Playwright) |
