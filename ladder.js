@@ -76,9 +76,9 @@ window.HAWKS_LADDER = {
       line:"The road trip opens with a win over second-placed Perth." },
     /* Round 8 */
     { ladder:"SYD8 TAS8 MEL7 CNS7 ADL6 BNE6 PER5 SEM4 NZB4 ILL4",
-      results:"WL", seconds:2.6,
-      title:"The road brings us closer",
-      line:"A win in Cairns, a loss in Adelaide." },
+      results:"WL", seconds:3.2,
+      title:"Eleven players, eleven scorers",
+      line:"Everyone scores in a Cairns win. Adelaide gets us next." },
     /* Round 9 */
     { ladder:"SYD9 TAS9 MEL8 CNS8 ADL7 PER7 BNE6 NZB5 ILL5 SEM4",
       results:"WL", seconds:3.2,
