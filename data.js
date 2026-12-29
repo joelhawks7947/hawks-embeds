@@ -157,6 +157,8 @@ window.HAWKS_DATA = {
                    short: opponent shown in the calendar tile; note / note2: lines under the
                    time (note2 is the lighter one); bundle:true if the game is in the bundle;
                    bundleNote: line shown only while the bundle is on sale; nye:true for yellow;
+                   soldOutFrom: "YYYY-MM-DDTHH:MM" (Sydney time): from then the Tickets button is replaced by a red
+                   "Sold out" label (leave it out for no sold-out label);
                    recap: the game recap article and result:"win": once the game has finished, a big
                    green tick overlays the game (calendar tile and list) and links to the recap, and the
                    list row shows a Game recap button. Without result:"win" there is no tick, only the
@@ -171,7 +173,7 @@ window.HAWKS_DATA = {
     games: [
       {date: "2026-12-20", short: "United", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-melbourne-united-rd13-nbl27", note: "Bonus: free Women's A-League ticket next door", note2: "Check Friday's email from the Hawks for your link to redeem it."},
       {date: "2026-12-27", short: "Breakers", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-new-zealand-breakers-rd14-nbl27", bundleNote: "Bundle game · Pairs with 20 Dec"},
-      {date: "2026-12-31", short: "Phoenix", nye: true, note: "NYE · Early start, big night after"},
+      {date: "2026-12-31", short: "Phoenix", nye: true, soldOutFrom: "2026-12-31T12:00", note: "NYE · Early start, big night after"},
       {date: "2027-01-02", short: "Taipans", note: "The first game of 2027"}
     ],
     next: "Coming up"

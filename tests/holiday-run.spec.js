@@ -115,3 +115,16 @@ test("a finished game drops its extra notes (A-League bonus and so on)", async (
   await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-20"] .hhr-gnote:visible')).toHaveCount(0);
   await expect(page.locator(HR + ' .hhr-game[data-date="2026-12-31"] .hhr-gnote:visible')).toHaveCount(1);
 });
+
+test("NYE shows Sold out only from noon on 31 Dec, in place of its Tickets button", async ({ page }) => {
+  const row = (d) => HR + ' .hhr-game[data-date="2026-12-31"] ' + d;
+  await open(page, "2026-12-31T11:59");
+  await expect(page.locator(row(".hhr-b--tix"))).toBeVisible();
+  await expect(page.locator(row(".hhr-b--sold"))).toBeHidden();
+  await open(page, "2026-12-31T12:00");
+  await expect(page.locator(row(".hhr-b--tix"))).toBeHidden();
+  await expect(page.locator(row(".hhr-b--sold"))).toBeVisible();
+  await expect(page.locator(row(".hhr-b--sold"))).toHaveText("Sold out");
+  await open(page, "2027-01-01T10:00");
+  await expect(page.locator(row(".hhr-b--sold"))).toBeHidden();
+});

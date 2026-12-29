@@ -234,7 +234,7 @@
       games.forEach(function (x) { if (x.date === g.date) game = x; });
       if (!game) { warn(who + " skipped: no home game on " + g.date + " in the games list"); return; }
       if (g.date < out.start || g.date > out.end) { warn(who + " skipped: " + g.date + " is outside the calendar"); return; }
-      out.games.push({ game: game, short: txt(g.short) || game.opp, note: txt(g.note), note2: txt(g.note2), bundleNote: txt(g.bundleNote), bundle: g.bundle === true && !!out.bundle, nye: g.nye === true, recap: okUrl(g.recap) ? g.recap : "", win: g.result === "win" });
+      out.games.push({ game: game, short: txt(g.short) || game.opp, note: txt(g.note), note2: txt(g.note2), bundleNote: txt(g.bundleNote), bundle: g.bundle === true && !!out.bundle, nye: g.nye === true, recap: okUrl(g.recap) ? g.recap : "", win: g.result === "win", soldOutFrom: at(txt(g.soldOutFrom), "games.soldOutFrom") });
       if (g.recap && !okUrl(g.recap)) warn(who + " recap ignored: not an https:// link");
     });
     if (!out.games.length) { warn("holidayRun skipped: none of its games are in the games list"); return null; }
@@ -3417,6 +3417,7 @@
       ".hhr-game.is-past .hhr-b:not(.hhr-b--rec){display:none}",
       ".hhr-game.is-past .hhr-gnote{display:none}",
       ".hhr-game.is-past:not(.has-recap) .hhr-gbtns{display:none}",
+      ".hhr-b--sold{background:var(--white);border:2px solid var(--dark-red);color:var(--dark-red);cursor:default}",
       ".hhr-b--rec{background:#0b7a35;color:var(--white)}",
       ".hhr-b--rec:hover{background:var(--black)}",
       ".hhr-tick{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#12b64a;border:4px solid var(--white);color:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform 120ms cubic-bezier(0.22,1,0.36,1)}",
@@ -3488,7 +3489,8 @@
         if (x.note) notes += '<p class="hhr-gnote">' + esc(x.note) + "</p>";
         if (x.note2) notes += '<p class="hhr-gnote hhr-gnote--soft">' + esc(x.note2) + "</p>";
         if (x.bundleNote && R.bundle) notes += '<p class="hhr-gnote"' + at(R.bundle.hideAt) + ">" + esc(x.bundleNote) + "</p>";
-        var b = btn("hhr-b--tix", "Tickets", U.tickets(g), "", "Tickets, Hawks v " + g.opp) +
+        var b = btn("hhr-b--tix", "Tickets", U.tickets(g), at(x.soldOutFrom), "Tickets, Hawks v " + g.opp) +
+          (x.soldOutFrom ? '<span class="hhr-b hhr-b--sold" data-from="' + x.soldOutFrom + '" hidden>Sold out</span>' : "") +
           (x.bundle ? btn("hhr-b--bun", "Bundle", R.bundle.url, at(R.bundle.hideAt), "Bundle tickets") : "") +
           btn("hhr-b--cw", "Court Walk", g.courtWalk && (links.courtWalkPage || g.courtWalk), at(g._cwOff), "Court Walk tickets, Hawks v " + g.opp) +
           btn("hhr-b--prev", "Game preview", g.preview, "", "Game preview, Hawks v " + g.opp) +
