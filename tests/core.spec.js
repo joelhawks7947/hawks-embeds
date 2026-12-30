@@ -7,7 +7,7 @@ test("data.js games match Section 1 of the reference embed exactly (apart from t
   const ours = loadData().games, ref = referenceGames();
   // Court Walk links were added later (1 October 2026), function ticket links on 19 October 2026,
   // where to watch and sold out on 11 November 2026.
-  expect(ours.map(({ courtWalk, functionTickets, watch, soldOut, ...g }) => ({ ...g, tickets: "", preview: "" }))).toEqual(ref);
+  expect(ours.map(({ courtWalk, functionTickets, watch, soldOut, soldOutFrom, ...g }) => ({ ...g, tickets: "", preview: "" }))).toEqual(ref);
   expect(ours).toHaveLength(16);
 });
 
