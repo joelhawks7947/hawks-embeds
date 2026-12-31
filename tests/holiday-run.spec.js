@@ -128,3 +128,12 @@ test("NYE shows Sold out only from noon on 31 Dec, in place of its Tickets butto
   await open(page, "2027-01-01T10:00");
   await expect(page.locator(row(".hhr-b--sold"))).toBeHidden();
 });
+
+test("a loss shows the Game recap button but no green tick", async ({ page }) => {
+  await open(page, "2027-01-01T10:00");
+  const nye = HR + ' .hhr-game[data-date="2026-12-31"]';
+  await expect(page.locator(nye + " .hhr-b--rec")).toBeVisible();
+  await expect(page.locator(nye + " .hhr-b--rec")).toHaveAttribute("href", /game-recap-hawks-vs-s-e-melbourne-phoenix-rd15-nbl27/);
+  await expect(page.locator(nye + " .hhr-tick")).toHaveCount(0);
+  await expect(page.locator(HR + " .hhr-tick:visible")).toHaveCount(5);
+});

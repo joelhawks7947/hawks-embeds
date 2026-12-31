@@ -161,8 +161,8 @@ window.HAWKS_DATA = {
                    "Sold out" label (leave it out for no sold-out label);
                    recap: the game recap article and result:"win": once the game has finished, a big
                    green tick overlays the game (calendar tile and list) and links to the recap, and the
-                   list row shows a Game recap button. Without result:"win" there is no tick, only the
-                   recap button. The away game takes the same two fields.
+                   list row shows a Game recap button. Without result:"win" (use result:"loss" for a loss)
+                   there is no tick, only the recap button. The away game takes the same two fields.
      next:         the line above the small "next game" strip (kept date-neutral, it shows for weeks) at the bottom; that game is the
                    first home game after the calendar ends, found automatically. */
   holidayRun: {
@@ -173,7 +173,7 @@ window.HAWKS_DATA = {
     games: [
       {date: "2026-12-20", short: "United", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-melbourne-united-rd13-nbl27", note: "Bonus: free Women's A-League ticket next door", note2: "Check Friday's email from the Hawks for your link to redeem it."},
       {date: "2026-12-27", short: "Breakers", bundle: true, result: "win", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-new-zealand-breakers-rd14-nbl27", bundleNote: "Bundle game · Pairs with 20 Dec"},
-      {date: "2026-12-31", short: "Phoenix", nye: true, soldOutFrom: "2026-12-31T12:00", note: "NYE · Early start, big night after"},
+      {date: "2026-12-31", short: "Phoenix", nye: true, soldOutFrom: "2026-12-31T12:00", result: "loss", recap: "https://www.hawks.com.au/news/game-recap-hawks-vs-s-e-melbourne-phoenix-rd15-nbl27", note: "NYE · Early start, big night after"},
       {date: "2027-01-02", short: "Taipans", note: "The first game of 2027"}
     ],
     next: "Coming up"

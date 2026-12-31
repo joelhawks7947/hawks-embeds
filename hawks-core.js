@@ -3413,7 +3413,7 @@
       ".hhr-b--prev:hover{background:var(--black);color:var(--white)}",
       ".hhr-game{position:relative}",
       ".hhr-game.is-past{opacity:.6}",
-      ".hhr-game.is-past.has-win{opacity:1}",
+      ".hhr-game.is-past.has-recap{opacity:1}",
       ".hhr-game.is-past .hhr-b:not(.hhr-b--rec){display:none}",
       ".hhr-game.is-past .hhr-gnote{display:none}",
       ".hhr-game.is-past:not(.has-recap) .hhr-gbtns{display:none}",
