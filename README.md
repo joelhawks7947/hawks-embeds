@@ -392,6 +392,7 @@ Everything you'd change lives in **[`data.js`](data.js)**.
 | Change the line above "See ticket options" in the next home game panel (it quotes the $19.79 price) | `ticketsLine`, near the top |
 | Change where "See ticket options" goes | `ticketsPage` in the `links` section. `""` brings back the separate Single game and Flexi panels. |
 | Mark a home game as sold out | That game's `soldOut:false` becomes `soldOut:true`. The ticket panel disappears and "Sold out. Watch live on ESPN from 7:30pm AEDT." shows under the date (straight away, not just on game day) Set it back to `false` if more tickets are released. |
+| Mark a home game as sold out at a set time | Add `soldOutFrom:"2026-12-31T12:00"` (Sydney time) after that game's `soldOut:false`. Every embed switches by itself at that time. Save it at least 15 minutes before |
 | Give a game its own ticket link | That game's `tickets:""` becomes `tickets:"https://..."`. Leave it `""` to use the default. |
 | Change a time | For example `tip:"19:30"`. Use 24-hour Sydney time; daylight saving is handled for you. |
 | Change the GameLab link or picture (red panel next to the MVP vote) | `gamesHub` (link) and `gameLabImage` (square picture) in the `links` section. Set `gamesHub` to `""` to show Hawks trivia instead. |

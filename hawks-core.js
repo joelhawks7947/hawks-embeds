@@ -169,7 +169,14 @@
       if (c.watch != null && typeof c.watch !== "string") { warn("game " + g.n + " watch ignored: it should be text in quote marks"); c.watch = ""; }
       c.watch = (c.watch || "").trim().replace(/\.$/, "");
       if (c.soldOut != null && typeof c.soldOut !== "boolean") warn("game " + g.n + " soldOut ignored: use true or false (no quote marks)");
-      c.soldOut = c.soldOut === true;
+      /* soldOut: true now, or from the soldOutFrom time (Sydney time). Worked out when it's read,
+         so every module switches by itself at that time. */
+      var sold = c.soldOut === true, soldAt = 0, sf = c.soldOutFrom;
+      if (sf) {
+        if (typeof sf === "string" && /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(sf) && realDate(sf.slice(0, 10))) soldAt = toUtc(sf.slice(0, 10), sf.slice(11));
+        else warn("game " + g.n + " soldOutFrom ignored: \"" + sf + "\" is not YYYY-MM-DDTHH:MM");
+      }
+      Object.defineProperty(c, "soldOut", { enumerable: true, get: function () { return sold || (soldAt > 0 && U.now() >= soldAt); } });
       c._tip = toUtc(c.date, c.tip);
       /* A game is over (and everything rolls to the next game) GAME_HOURS after tip-off. */
       c._end = c._tip + GAME_HOURS * 3600000;
@@ -822,7 +829,6 @@
         k.meta.textContent = U.longDate(g.date) + ", " + ctx.data.venue;
         k.times.innerHTML = keyTimes(g, "hkng", timeExtras(g, "hkng"));
         k.times.hidden = false;
-        k.tix.hidden = !!g.soldOut;
         if (k.single) {
           var t = U.tickets(g);
           if (t) { setLink(k.single, t); k.single.hidden = false; } else k.single.hidden = true;
@@ -851,6 +857,7 @@
         update: function (s, changed) {
           if (s.phase === "wrap") { if (changed) wrap(); return; }
           if (changed) fill(s.game);
+          k.tix.hidden = s.game.soldOut;
           /* Court Walk button: checked every tick, so it goes 4 hours before the Court Walk. */
           var cw = courtWalkFor(s.game, s.now);
           if (cw && k.cwa.getAttribute("href") !== cw) { setLink(k.cwa, cw); k.cwa.setAttribute("aria-label", courtWalkLabel(s.game)); }
@@ -919,6 +926,9 @@
          After the general button rules so it wins the colour tie. */
       ".hksl .hksl__btn--cw,.hksl .hksl__btn--cw:link,.hksl .hksl__btn--cw:visited{background:var(--t);border-color:var(--t);color:var(--k);}",
       ".hksl .hksl__btn--cw:hover{background:var(--k);border-color:var(--k);color:var(--t);}",
+      /* Sold out label: sits where Tickets was; not a button, so no hover, press or pointer. */
+      ".hksl .hksl__btn--sold,.hksl .hksl__btn--sold:hover{background:transparent;border-color:transparent;color:var(--k);cursor:default;}",
+      ".hksl .hksl__btn--sold:active{transform:none;}",
       ".hksl .hksl__panel{padding:0 0 18px 96px;}",
       ".hksl .hksl__times{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0;padding:0;}",
       ".hksl .hksl__times li{margin:0;padding:0;list-style:none;line-height:1.2;}",
@@ -976,7 +986,8 @@
           '<div class="hksl__date"><span class="hksl__dow">' + esc(U.dow(g.date)) + '</span><span class="hksl__dm">' + esc(U.dm(g.date)) + "</span></div>" +
           '<div class="hksl__info"><p class="hksl__opp">v ' + esc(g.opp) + '</p><p class="hksl__meta">Game ' + g.n + ", " + esc(U.time(g.tip)) + " tip-off</p></div>" +
           '<div class="hksl__acts">' +
-          (t ? '<a class="hksl__btn"' + ext(t) + ' aria-label="Tickets for Hawks v ' + esc(g.opp) + ", " + esc(U.longDate(g.date)) + '">Tickets</a>' : "") +
+          '<span class="hksl__btn hksl__btn--sold"' + (g.soldOut ? "" : " hidden") + ">Sold out</span>" +
+          (t ? '<a class="hksl__btn hksl__btn--tix"' + (g.soldOut ? " hidden" : "") + ext(t) + ' aria-label="Tickets for Hawks v ' + esc(g.opp) + ", " + esc(U.longDate(g.date)) + '">Tickets</a>' : "") +
           (cw ? '<a class="hksl__btn hksl__btn--cw" data-off="' + g._cwOff + '"' + ext(cw) + ' aria-label="' + esc(courtWalkLabel(g)) + '">Court Walk tickets</a>' : "") +
           '<button class="hksl__btn hksl__btn--sec" type="button" aria-expanded="false" aria-controls="' + pid + '" aria-label="Key times for Hawks v ' + esc(g.opp) + '">Key times</button>' +
           "</div></div>" +
@@ -1005,6 +1016,13 @@
           /* The next game can be on today: its Court Walk button goes 4 hours before the Court Walk. */
           [].forEach.call(list.querySelectorAll(".hksl__btn--cw:not([hidden])"), function (a) {
             if (s.now >= +a.getAttribute("data-off")) a.hidden = true;
+          });
+          /* Sold out: the Tickets button becomes a "Sold out" label, without closing an open list. */
+          if (s.i >= 0) H.data.games.slice(s.i).forEach(function (g) {
+            var li = list.querySelector('[data-n="' + g.n + '"]'), tix = li && li.querySelector(".hksl__btn--tix");
+            if (!li) return;
+            li.querySelector(".hksl__btn--sold").hidden = !g.soldOut;
+            if (tix) tix.hidden = g.soldOut;
           });
         },
         openGame: function (n) {
@@ -1565,8 +1583,8 @@
       });
       return {
         update: function (s, changed) {
-          /* Rebuild when the next game changes, or when a shown game's Court Walk goes off sale. */
-          var k = s.i + "|" + (s.i < 0 ? "" : H.data.games.slice(s.i).map(function (g) { return courtWalkFor(g, s.now) ? 1 : 0; }).join(""));
+          /* Rebuild when the next game changes, or a shown game sells out or its Court Walk goes off sale. */
+          var k = s.i + "|" + (s.i < 0 ? "" : H.data.games.slice(s.i).map(function (g) { return (courtWalkFor(g, s.now) ? 1 : 0) + (g.soldOut ? 2 : 0); }).join(""));
           if (k !== key) { key = k; build(s); }
         }
       };
