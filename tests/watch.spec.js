@@ -28,10 +28,10 @@ test("tickets on sale: one information line under the ticket panels, tickets sta
   expect(log.errors).toEqual([]);
 });
 
-test("Saturday game: ESPN, 9Go! and 9Now", async ({ page }) => {
+test("Saturday game: ESPN, Disney+, 9Go! and 9Now", async ({ page }) => {
   const { ng } = await open(page, "/test/?hk_now=2027-01-02T06:00");
   await expect(ng.locator("h2")).toHaveText("Hawks v Cairns Taipans");
-  await expect(ng.locator(".hkng__tv")).toHaveText("Can't make it to WIN Entertainment Centre? Watch live on ESPN, 9Go! and 9Now from 5:30pm AEDT.");
+  await expect(ng.locator(".hkng__tv")).toHaveText("Can't make it to WIN Entertainment Centre? Watch live on ESPN, Disney+, 9Go! and 9Now from 5:30pm AEDT.");
 });
 
 test("tickets on sale: no line until 12 hours before tip-off", async ({ page }) => {
